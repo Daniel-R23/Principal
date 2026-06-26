@@ -116,7 +116,8 @@ window.startSurvey = function(setor) {
     navigate('survey-question');
 }
 
-function renderQuestion() {
+// Adicionamos o "(isSelection = false)" para saber se a tela está recarregando só por causa do clique
+function renderQuestion(isSelection = false) {
     const q = questions[currentQuestionIndex];
     const progress = ((currentQuestionIndex) / questions.length) * 100;
 
@@ -141,8 +142,11 @@ function renderQuestion() {
         `;
     }).join('');
 
+    // Se for só uma seleção, removemos o "fade-in" para não piscar
+    const animationClass = isSelection ? '' : 'fade-in';
+
     appContainer.innerHTML = `
-        <div class="fade-in max-w-3xl mx-auto w-full flex flex-col h-full">
+        <div class="${animationClass} max-w-3xl mx-auto w-full flex flex-col h-full">
             
             <div class="mb-4">
                 <div class="flex justify-between text-sm text-slate-500 font-bold mb-1">
@@ -177,10 +181,13 @@ function renderQuestion() {
 
 window.answerQuestion = function(qId, value) {
     userData.respostas[qId] = value;
-    renderQuestion(); 
+    
+    // Passamos 'true' para avisar que é apenas uma seleção de botão
+    renderQuestion(true); 
+    
     setTimeout(() => {
         if(userData.respostas[qId] !== undefined) nextQuestion();
-    }, 600);
+    }, 500); // Aproveitei para reduzir o tempo para 500ms, deixando a transição mais ágil
 }
 
 window.prevQuestion = function() {
