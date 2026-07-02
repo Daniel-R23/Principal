@@ -231,159 +231,227 @@ window.finishSurvey = function() {
 
 function renderSurveyEnd() {
     appContainer.innerHTML = `
-        <div class="flex-grow flex items-center justify-center fade-in">
-            <div class="bg-white p-10 rounded-3xl shadow-2xl w-full max-w-md text-center">
-                <div class="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-5xl">
-                    <i class="fas fa-check"></i>
-                </div>
-                <h1 class="text-3xl font-bold mb-4 text-slate-800">Muito Obrigado!</h1>
-                <p class="text-slate-600 text-lg mb-8">Suas respostas foram registradas com sucesso e ajudarão a construir um ambiente melhor.</p>
-                <button onclick="navigate('login')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 px-6 rounded-lg w-full">
-                    Voltar ao Início
+        <div class="fade-in max-w-lg mx-auto w-full flex flex-col items-center justify-center text-center mt-10">
+            <i class="fas fa-check-circle text-6xl text-green-500 mb-6"></i>
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">Pesquisa Concluída!</h2>
+            <p class="text-slate-600 mb-8 text-lg">Suas respostas foram registradas com sucesso. Agradecemos sua participação.</p>
+            
+            <button onclick="navigate('relatorio')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg text-lg flex items-center gap-2 mb-4 transition">
+                <i class="fas fa-chart-pie"></i> Gerar Relatório AEP/PGR
+            </button>
+            
+            <button onclick="navigate('login')" class="text-blue-600 font-semibold hover:underline">Voltar ao Início</button>
+        </div>
+    `;
+}
+
+// ==========================================
+// MÓDULO DE GERAÇÃO DE RELATÓRIO E PDF
+// ==========================================
+
+function renderAdmin() {
+    const categorias = ['Carga de Trabalho', 'Autonomia', 'Apoio da Chefia', 'Apoio dos Colegas', 'Ambiente Social'];
+    const scores = [4.2, 7.5, 6.8, 8.1, 5.5]; 
+
+    appContainer.innerHTML = `
+        <div class="w-full mb-6 flex flex-col sm:flex-row justify-between items-center print:hidden fade-in gap-4">
+            <h2 class="text-2xl font-bold text-slate-800">Visualização do Relatório</h2>
+            <div class="flex gap-4">
+                <button onclick="navigate('admin')" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded font-bold transition">Voltar ao Painel</button>
+                <button id="btnExportar" onclick="exportarPDF()" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded font-bold transition flex items-center gap-2 shadow-md">
+                    <i class="fas fa-file-pdf"></i> Exportar para PDF
                 </button>
             </div>
         </div>
-    `;
-}
 
-function renderAdmin() {
-    if (mockSubmissions.length === 0) {
-        generateMockData();
-    }
-
-    appContainer.innerHTML = `
-        <div class="fade-in w-full max-w-6xl mx-auto">
-            <div class="flex justify-between items-end mb-6 border-b pb-4">
-                <div>
-                    <h1 class="text-3xl font-bold text-slate-800">Painel do Gestor</h1>
-                    <p class="text-slate-500">Resultados da empresa ABVN TRANSPORTES LTDA</p>
-                </div>
-                <div class="text-right">
-                    <span class="block text-3xl font-bold text-blue-600">${mockSubmissions.length}</span>
-                    <span class="text-sm text-slate-500 font-bold uppercase">Respostas Coletadas</span>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                    <h3 class="text-lg font-bold mb-4 text-slate-700">Índice Geral de Risco por Categoria</h3>
-                    <div class="relative h-[300px] w-full">
-                        <canvas id="radarChart"></canvas>
-                    </div>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col">
-                    <h3 class="text-lg font-bold mb-4 text-slate-700">Diagnóstico IA (Simulado)</h3>
-                    <div id="aiText" class="text-sm text-slate-600 space-y-3 flex-grow overflow-y-auto pr-2">
-                        <!-- Texto gerado via JS -->
-                    </div>
-                </div>
+        <div id="relatorio-content" class="w-full bg-white shadow-xl rounded-lg pb-10 overflow-visible text-left fade-in">
+            
+            <div class="cover-header">
+                <h1 class="text-3xl font-bold mb-2">Relatório de Avaliação Psicossocial</h1>
+                <p class="text-blue-200 text-lg">Análise Ergonômica Preliminar (AEP) - NR 17 e PGR</p>
             </div>
             
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                <h3 class="text-lg font-bold mb-4 text-slate-700">Sugestões Recentes dos Colaboradores</h3>
-                <ul id="sugestoesList" class="divide-y divide-slate-100">
-                    <!-- Injetado via JS -->
-                </ul>
+            <div class="px-6 md:px-10 py-6">
+                <div class="avoid-break">
+                    <h2 class="section-title mt-0">1. Informações da Avaliação</h2>
+                    <table class="info-table">
+                        <tr><th>Empresa Avaliada</th><td>ABVN TRANSPORTES LTDA</td></tr>
+                        <tr><th>Setor Analisado</th><td>Todos os Setores</td></tr>
+                        <tr><th>Data de Emissão</th><td>${new Date().toLocaleDateString('pt-BR')}</td></tr>
+                        <tr><th>Metodologia</th><td>Questionário ABVN Revisado / Escala (0-10)</td></tr>
+                    </table>
+                </div>
+
+                <div class="page-break"></div>
+
+                <h2 class="section-title">2. Diagnóstico Global (Gráficos)</h2>
+<p class="mb-6 text-slate-600">Os gráficos abaixo ilustram a saúde psicossocial da empresa nas principais dimensões avaliadas (escala de 0 a 10).</p>
+
+<div class="flex flex-col gap-10 mb-8">
+    
+    <div class="avoid-break bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col items-center">
+        <h3 class="text-md font-bold mb-2 text-slate-700 text-center w-full">Gráfico 1: Índice de Saúde Psicossocial (Radar)</h3>
+        <div class="h-80 w-full max-w-md">
+            <canvas id="radarChartReport"></canvas>
+        </div>
+    </div>
+    
+    <div class="avoid-break bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col items-center">
+        <h3 class="text-md font-bold mb-2 text-slate-700 text-center w-full">Gráfico 2: Média por Dimensão Avaliada</h3>
+        <div class="h-64 w-full max-w-2xl">
+            <canvas id="barChartReport"></canvas>
+        </div>
+    </div>
+</div>
+
+                <h2 class="section-title">3. Matriz de Riscos Psicossociais (PGR)</h2>
+                <table class="risk-table mb-8">
+                    <thead>
+                        <tr>
+                            <th>Dimensão / Fator de Risco</th>
+                            <th>Exposição</th>
+                            <th>Severidade</th>
+                            <th>Nível do Risco</th>
+                        </tr>
+                    </thead>
+                    <tbody id="risk-table-body">
+                        </tbody>
+                </table>
+
+                <div class="page-break"></div>
+
+                <h2 class="section-title">4. Propostas de Intervenção Automatizadas</h2>
+                <p class="mb-4 text-slate-600">Com base nas notas extraídas dos colaboradores, o sistema gerou os seguintes planos de ação:</p>
+                <div id="interventions-container">
+                    </div>
             </div>
         </div>
     `;
 
-    renderChartsAndText();
-}
-
-function renderChartsAndText() {
-    let catScores = {};
-    let catCounts = {};
-
-    questions.forEach(q => {
-        if(!catScores[q.cat]) { catScores[q.cat] = 0; catCounts[q.cat] = 0; }
-    });
-
-    mockSubmissions.forEach(sub => {
-        questions.forEach(q => {
-            let ans = sub.respostas[q.id];
-            if (ans !== undefined) {
-                let score = q.isNegative ? (10 - ans) : ans; 
-                catScores[q.cat] += score;
-                catCounts[q.cat]++;
-            }
-        });
-    });
-
-    let labels = [];
-    let data = [];
-    let diagnoses = [];
-
-    Object.keys(catScores).forEach(cat => {
-        labels.push(cat);
-        let avg = (catScores[cat] / (catCounts[cat] || 1)).toFixed(1);
-        data.push(avg);
-
-        if(avg >= 7.5) {
-            diagnoses.push(`<strong>${cat}:</strong> <span class="text-green-600">Excelente.</span> O ambiente apresenta fatores de proteção altos nesta área.`);
-        } else if (avg >= 5) {
-            diagnoses.push(`<strong>${cat}:</strong> <span class="text-yellow-600">Atenção.</span> Existem pontos de atrito que precisam ser monitorados para não evoluírem para riscos reais.`);
+    const riskTbody = document.getElementById('risk-table-body');
+    const interventionsContainer = document.getElementById('interventions-container');
+    
+    categorias.forEach((cat, index) => {
+        let score = scores[index];
+        // Adicionando a classe "avoid-break" na tag tr e nas divs
+        if(score < 6) {
+            riskTbody.innerHTML += `<tr class="avoid-break"><td><strong>${cat}</strong></td><td>Provável</td><td>Moderada</td><td><span class="badge-alto">Substancial</span></td></tr>`;
+            interventionsContainer.innerHTML += `
+                <div class="intervention-box avoid-break">
+                    <h4 class="font-bold text-blue-700 mb-2">Atenção Prioritária: ${cat} (Nota: ${score})</h4>
+                    <ul class="list-disc pl-5 text-sm space-y-1">${getTextoIntervencao(cat, 'ruim')}</ul>
+                </div>`;
+        } else if(score >= 6 && score < 8) {
+            riskTbody.innerHTML += `<tr class="avoid-break"><td><strong>${cat}</strong></td><td>Possível</td><td>Menor</td><td><span class="badge-medio">Moderado</span></td></tr>`;
+            interventionsContainer.innerHTML += `
+                <div class="intervention-box warning avoid-break">
+                    <h4 class="font-bold text-yellow-700 mb-2">Ponto de Atenção: ${cat} (Nota: ${score})</h4>
+                    <ul class="list-disc pl-5 text-sm space-y-1">${getTextoIntervencao(cat, 'medio')}</ul>
+                </div>`;
         } else {
-            diagnoses.push(`<strong>${cat}:</strong> <span class="text-red-600">Risco Crítico.</span> É necessária intervenção imediata nesta área. Os colaboradores reportam forte impacto negativo.`);
+            riskTbody.innerHTML += `<tr class="avoid-break"><td><strong>${cat}</strong></td><td>Rara</td><td>Menor</td><td><span class="badge-baixo">Tolerável</span></td></tr>`;
+            interventionsContainer.innerHTML += `
+                <div class="intervention-box success avoid-break">
+                    <h4 class="font-bold text-green-700 mb-2">Fator de Proteção: ${cat} (Nota: ${score})</h4>
+                    <p class="text-sm">Área com excelentes indicadores de saúde psicossocial. Recomenda-se manter as práticas gerenciais atuais.</p>
+                </div>`;
         }
     });
 
-    document.getElementById('aiText').innerHTML = diagnoses.map(d => `<p>${d}</p>`).join('');
+    renderReportCharts(categorias, scores);
+}
 
-    const sugestoes = mockSubmissions.filter(s => s.sugestao && s.sugestao.trim() !== '').slice(-5);
-    const sugestoesHtml = sugestoes.length > 0 
-        ? sugestoes.map(s => `<li class="py-3 text-slate-600 text-sm"><i class="fas fa-quote-left text-slate-300 mr-2"></i> ${s.sugestao} <span class="text-xs text-slate-400 block mt-1">Setor: ${s.setor}</span></li>`).join('')
-        : '<li class="py-3 text-slate-400 text-sm">Nenhuma sugestão registrada ainda.</li>';
-    document.getElementById('sugestoesList').innerHTML = sugestoesHtml;
+// Lógica de intervenção
+function getTextoIntervencao(categoria, nivel) {
+    const recomendacoes = {
+        'Carga de Trabalho': {
+            ruim: '<li>Revisar metas diárias junto aos gestores de área, incluindo margem para imprevistos.</li><li>Instituir pausas oficiais de 10 min a cada 90 min de trabalho.</li>',
+            medio: '<li>Monitorar picos de demanda sazonal e evitar horas extras excessivas no setor.</li>'
+        },
+        'Autonomia': {
+            ruim: '<li>Aumentar a participação dos colaboradores nas decisões sobre como executar suas tarefas.</li>',
+            medio: '<li>Incentivar a escuta de sugestões de melhoria contínua trazidas pela operação.</li>'
+        },
+        'Apoio da Chefia': {
+            ruim: '<li>Realizar treinamento obrigatório de Comunicação Não Violenta (CNV) para as lideranças.</li><li>Implementar reuniões de feedback 1:1 periódicas.</li>',
+            medio: '<li>Criar rituais de reconhecimento público por boas entregas e dedicação.</li>'
+        },
+        'Apoio dos Colegas': {
+            ruim: '<li>Implementar dinâmicas de team building e metas coletivas de integração.</li>',
+            medio: '<li>Desenvolver um programa de "padrinhos/madrinhas" para apoiar novos funcionários.</li>'
+        },
+        'Ambiente Social': {
+            ruim: '<li>Elaboração de um código de conduta interno.</li><li>Reforçar uso de canais oficiais (e anônimos) para reporte de assédio moral.</li>',
+            medio: '<li>Definição explícita de SLA interno para melhorar os atritos na comunicação entre setores.</li>'
+        }
+    };
+    return recomendacoes[categoria]?.[nivel] || '<li>Realizar diagnóstico detalhado com a equipe para mapear raízes do problema.</li>';
+}
 
-    if (radarChartInstance) {
-        radarChartInstance.destroy();
-    }
-
-    const ctx = document.getElementById('radarChart').getContext('2d');
-    radarChartInstance = new Chart(ctx, {
+function renderReportCharts(labels, data) {
+    new Chart(document.getElementById('radarChartReport'), {
         type: 'radar',
         data: {
             labels: labels,
             datasets: [{
-                label: 'Índice de Saúde Psicossocial (0 a 10)',
+                label: 'Pontuação (0-10)',
                 data: data,
                 backgroundColor: 'rgba(37, 99, 235, 0.2)',
                 borderColor: 'rgba(37, 99, 235, 1)',
-                pointBackgroundColor: 'rgba(37, 99, 235, 1)',
                 borderWidth: 2,
+                pointBackgroundColor: 'rgba(37, 99, 235, 1)'
             }]
         },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                r: { 
-                    angleLines: { color: 'rgba(0,0,0,0.1)' }, 
-                    grid: { color: 'rgba(0,0,0,0.1)' },
-                    pointLabels: { font: { size: 12, family: 'Inter' }, color: '#475569' },
-                    suggestedMin: 0, 
-                    suggestedMax: 10 
-                }
-            },
-            plugins: { legend: { display: false } }
-        }
+        options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 10 } }, plugins: { legend: { display: false } } }
+    });
+
+    new Chart(document.getElementById('barChartReport'), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Média',
+                data: data,
+                backgroundColor: data.map(v => v < 6 ? '#ef4444' : (v > 7 ? '#10b981' : '#f59e0b')),
+                borderRadius: 4
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 10 } }, plugins: { legend: { display: false } } }
     });
 }
 
-function generateMockData() {
-    for(let i=0; i<12; i++) {
-        let mockRes = {};
-        questions.forEach(q => {
-            let base = q.isNegative ? (Math.random() > 0.5 ? 2 : 5) : (Math.random() > 0.5 ? 8 : 5);
-            mockRes[q.id] = base; 
-        });
-        mockSubmissions.push({
-            setor: setores[Math.floor(Math.random() * setores.length)],
-            respostas: mockRes,
-            sugestao: Math.random() > 0.7 ? "Melhorar a ventilação do refeitório." : ""
-        });
-    }
+window.exportarPDF = function() {
+    const element = document.getElementById('relatorio-content');
+    const btn = document.getElementById('btnExportar');
+    
+    // Feedback visual
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processando...';
+    btn.disabled = true;
+
+    // Aplica a classe de correção antes de exportar
+    element.classList.add('pdf-export-mode');
+    
+    const configuracoes = {
+        margin:       [5, 5, 10, 5],
+        filename:     'Relatorio_Riscos_Psicossociais.pdf',
+        image:        { type: 'jpeg', quality: 1 }, // Qualidade máxima
+        html2canvas:  { 
+            scale: 2, 
+            useCORS: true, 
+            backgroundColor: '#ffffff', // Garante o fundo branco sólido
+            letterRendering: true
+        },
+        pagebreak:    { mode: ['css', 'legacy'] },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+
+    html2pdf().set(configuracoes).from(element).save().then(() => {
+        // Remove a classe após gerar
+        element.classList.remove('pdf-export-mode');
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    });
 }
 
 // Iniciar app
