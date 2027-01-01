@@ -1,0 +1,6 @@
+import "./globals.css";
+import type { ReactNode } from "react";
+export const metadata = { title: "Avaliação de Riscos Psicossociais" };
+export default function Layout({ children }: { children: ReactNode }) {
+  return <html lang="pt-BR"><body><main>{children}</main></body></html>;
+}

@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f4f6f8; color: #1c2733; }
+main { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
+.card { background: #fff; border: 1px solid #dde3e8; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 0; }
+input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #c4ced6; border-radius: 8px; margin: 4px 0 12px; font: inherit; }
+button, .btn { display: inline-block; background: #155e9c; color: #fff; border: 0; border-radius: 8px; padding: 11px 18px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+button.secundario, .btn.secundario { background: #e7edf2; color: #1c2733; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e7edf2; }
+.aviso { background: #fff7e0; border: 1px solid #ecd27a; border-radius: 8px; padding: 12px; }
+.erro { background: #fdecec; border: 1px solid #f0b4b4; border-radius: 8px; padding: 12px; }
+.opcoes { display: grid; gap: 10px; }
+.opcoes button { background: #fff; color: #1c2733; border: 2px solid #c4ced6; padding: 16px; font-size: 1.05rem; text-align: left; }
+.opcoes button.selecionada { border-color: #155e9c; background: #eaf2f9; }
+.progresso { height: 8px; background: #dde3e8; border-radius: 4px; overflow: hidden; margin: 12px 0; }
+.progresso > div { height: 100%; background: #155e9c; }
+small { color: #5a6a77; }
