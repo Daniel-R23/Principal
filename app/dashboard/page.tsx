@@ -39,41 +39,52 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const q = sql();
   const empresas = await q`
     select e.id, e.nome, e.cnpj,
+      (select count(*)::int from setores s where s.empresa_id = e.id) as setores,
       (select count(*)::int from campanhas c where c.empresa_id = e.id) as campanhas,
       (select count(*)::int from respostas r join campanhas c on c.id = r.campanha_id where c.empresa_id = e.id) as respostas
     from empresas e order by e.criado_em desc`;
   return (
     <>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <h1>Empresas</h1>
-        <form action={sair}><button className="secundario">Sair</button></form>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+        <h1>🏭 Empresas</h1>
+        <form action={sair}><button className="secundario">🚪 Sair</button></form>
       </div>
-      {senha === "ok" && <p className="aviso">Senha alterada.</p>}
-      {senha === "erro" && <p className="erro">Não foi possível trocar a senha (atual incorreta ou nova com menos de 8 caracteres).</p>}
-      <div className="card">
-        {empresas.length === 0 ? <p>Nenhuma empresa cadastrada ainda.</p> : (
-          <table><thead><tr><th>Empresa</th><th>CNPJ</th><th>Campanhas</th><th>Respostas</th><th></th></tr></thead>
-          <tbody>{empresas.map((e: any) => (
-            <tr key={e.id}><td>{e.nome}</td><td>{e.cnpj || "—"}</td><td>{e.campanhas}</td><td>{e.respostas}</td>
-            <td><Link href={`/empresas/${e.id}`}>Abrir</Link></td></tr>
-          ))}</tbody></table>
+      <p className="suave" style={{ fontSize: "1.05rem" }}>Toque numa empresa para ver setores, campanhas e resultados com gráficos.</p>
+      {senha === "ok" && <p className="ok">✅ Senha alterada.</p>}
+      {senha === "erro" && <p className="erro">❌ Não foi possível trocar a senha (atual incorreta ou nova com menos de 8 caracteres).</p>}
+      {empresas.length === 0
+        ? <div className="card"><p style={{ fontSize: "1.1rem" }}>Nenhuma empresa cadastrada ainda. Cadastre a primeira abaixo 👇</p></div>
+        : (
+          <div className="grade duas">
+            {empresas.map((e: any) => (
+              <Link key={e.id} href={`/empresas/${e.id}`} className="card empresa-card" style={{ margin: 0 }}>
+                <h2 style={{ marginBottom: 4 }}>{e.nome}</h2>
+                {e.cnpj && <p className="suave" style={{ margin: "0 0 10px" }}>CNPJ {e.cnpj}</p>}
+                <p style={{ margin: 0, fontSize: "1.05rem" }}>
+                  🗂️ {e.setores} setor(es) · 📋 {e.campanhas} campanha(s) · 💬 <strong>{e.respostas}</strong> resposta(s)
+                </p>
+                <p style={{ margin: "12px 0 0", fontWeight: 800, color: "var(--azul)" }}>Abrir empresa ➡️</p>
+              </Link>
+            ))}
+          </div>
         )}
-      </div>
-      <div className="card">
-        <h2>Nova empresa</h2>
-        <form action={novaEmpresa}>
-          <label>Nome<input name="nome" required /></label>
-          <label>CNPJ (opcional)<input name="cnpj" /></label>
-          <button type="submit">Cadastrar empresa</button>
-        </form>
-      </div>
-      <div className="card">
-        <h2>Trocar minha senha</h2>
-        <form action={trocarSenha}>
-          <label>Senha atual<input name="atual" type="password" required autoComplete="current-password" /></label>
-          <label>Nova senha (mín. 8)<input name="nova" type="password" required autoComplete="new-password" /></label>
-          <button type="submit" className="secundario">Trocar senha</button>
-        </form>
+      <div className="grade duas">
+        <div className="card">
+          <h2>➕ Nova empresa</h2>
+          <form action={novaEmpresa}>
+            <label>Nome da empresa<input name="nome" required placeholder="Ex.: Transportes Exemplo LTDA" /></label>
+            <label>CNPJ (opcional)<input name="cnpj" placeholder="00.000.000/0001-00" /></label>
+            <button type="submit" className="grande verde">Cadastrar empresa</button>
+          </form>
+        </div>
+        <div className="card">
+          <h2>🔐 Trocar minha senha</h2>
+          <form action={trocarSenha}>
+            <label>Senha atual<input name="atual" type="password" required autoComplete="current-password" /></label>
+            <label>Nova senha (mín. 8 caracteres)<input name="nova" type="password" required autoComplete="new-password" /></label>
+            <button type="submit" className="secundario" style={{ width: "100%" }}>Trocar senha</button>
+          </form>
+        </div>
       </div>
     </>
   );

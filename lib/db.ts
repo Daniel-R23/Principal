@@ -26,6 +26,8 @@ export function garantirBanco(): Promise<void> {
     await q`create table if not exists respostas (id uuid primary key default gen_random_uuid(), campanha_id uuid not null references campanhas(id) on delete cascade, setor_id uuid references setores(id) on delete set null, sugestao text, criado_em timestamptz not null default now())`;
     await q`create table if not exists resposta_itens (resposta_id uuid not null references respostas(id) on delete cascade, pergunta_id uuid not null references perguntas(id), valor int not null check (valor in (0,2,5,8,10)), primary key (resposta_id, pergunta_id))`;
 
+    await q`create table if not exists intervencoes_editadas (campanha_id uuid not null references campanhas(id) on delete cascade, bloco text not null, texto text not null, atualizado_em timestamptz not null default now(), primary key (campanha_id, bloco))`;
+
     const existente = await q`select id from questionarios where versao = ${QUESTIONARIO_VERSAO}`;
     if (existente.length === 0) {
       const [quest] = await q`insert into questionarios (versao) values (${QUESTIONARIO_VERSAO}) returning id`;

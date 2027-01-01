@@ -20,14 +20,17 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   if (await usuarioDaSessao()) redirect("/dashboard");
   const { erro } = await searchParams;
   return (
-    <div className="card" style={{ maxWidth: 420, margin: "48px auto" }}>
-      <h1>Avaliação de Riscos Psicossociais</h1>
-      <p><small>Acesso do gestor/consultor. Colaboradores respondem pelo link da campanha, sem login.</small></p>
-      {erro && <p className="erro">E-mail ou senha inválidos.</p>}
+    <div className="card" style={{ maxWidth: 460, margin: "40px auto" }}>
+      <p style={{ fontSize: "3rem", margin: 0, textAlign: "center" }} aria-hidden>📊</p>
+      <h1 style={{ textAlign: "center" }}>Área do gestor</h1>
+      <p className="suave" style={{ textAlign: "center", fontSize: "1.05rem" }}>
+        Aqui o gestor ou consultor vê os resultados. Os colaboradores respondem pelo link da campanha, sem login e de forma anônima.
+      </p>
+      {erro && <p className="erro">❌ E-mail ou senha inválidos. Confira e tente de novo.</p>}
       <form action={entrar}>
-        <label>E-mail<input name="email" type="email" required autoComplete="username" /></label>
-        <label>Senha<input name="senha" type="password" required autoComplete="current-password" /></label>
-        <button type="submit" style={{ width: "100%" }}>Entrar</button>
+        <label>E-mail<input name="email" type="email" required autoComplete="username" placeholder="seu@email.com" /></label>
+        <label>Senha<input name="senha" type="password" required autoComplete="current-password" placeholder="••••••••" /></label>
+        <button type="submit" className="grande">🔑 Entrar</button>
       </form>
     </div>
   );

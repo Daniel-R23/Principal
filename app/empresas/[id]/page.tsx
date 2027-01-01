@@ -4,6 +4,7 @@ import { randomBytes } from "node:crypto";
 import { headers } from "next/headers";
 import { garantirBanco, sql, questionarioAtualId } from "@/lib/db";
 import { usuarioDaSessao } from "@/lib/auth";
+import CopiarLink from "@/app/components/copiar";
 
 export const dynamic = "force-dynamic";
 
@@ -44,7 +45,10 @@ export default async function Empresa({ params }: { params: Promise<{ id: string
   const q = sql();
   const [empresa] = await q`select id, nome, cnpj from empresas where id = ${id}`;
   if (!empresa) notFound();
-  const setores = await q`select id, nome from setores where empresa_id = ${id} order by nome`;
+  const setores = await q`select id, nome,
+      (select count(*)::int from respostas r join campanhas c on c.id = r.campanha_id
+       where r.setor_id = setores.id and c.empresa_id = ${id}) as respostas
+    from setores where empresa_id = ${id} order by nome`;
   const campanhas = await q`
     select c.id, c.titulo, c.token, c.meta_respondentes, c.inicio, c.fim, c.ativa,
       (select count(*)::int from respostas r where r.campanha_id = c.id) as respostas
@@ -53,44 +57,73 @@ export default async function Empresa({ params }: { params: Promise<{ id: string
   const origem = `${h.get("x-forwarded-proto") || "https"}://${h.get("host")}`;
   return (
     <>
-      <p><Link href="/dashboard">← Empresas</Link></p>
-      <h1>{empresa.nome}</h1>
-      {empresa.cnpj && <p><small>CNPJ {empresa.cnpj}</small></p>}
+      <p><Link href="/dashboard">⬅️ Todas as empresas</Link></p>
+      <h1>🏭 {empresa.nome}</h1>
+      {empresa.cnpj && <p className="suave">CNPJ {empresa.cnpj}</p>}
+
       <div className="card">
-        <h2>Setores</h2>
-        {setores.length === 0 ? <p>Nenhum setor. Cadastre os setores antes de divulgar o link — o colaborador escolhe o setor ao responder.</p>
-          : <ul>{setores.map((s: any) => <li key={s.id}>{s.nome}</li>)}</ul>}
-        <form action={novoSetor} style={{ display: "flex", gap: 8 }}>
-          <input type="hidden" name="empresa_id" value={empresa.id} />
-          <input name="nome" placeholder="Nome do setor" required style={{ margin: 0 }} />
-          <button type="submit" className="secundario">Adicionar</button>
-        </form>
-      </div>
-      <div className="card">
-        <h2>Campanhas de avaliação</h2>
-        {campanhas.length === 0 ? <p>Nenhuma campanha ainda.</p> : (
-          <table><thead><tr><th>Título</th><th>Respostas / meta</th><th>Período</th><th>Link público</th><th></th></tr></thead>
-          <tbody>{campanhas.map((c: any) => (
-            <tr key={c.id}>
-              <td>{c.titulo}{c.ativa ? "" : " (encerrada)"}</td>
-              <td>{c.respostas} / {c.meta_respondentes || "—"}</td>
-              <td>{c.inicio ? new Date(c.inicio).toLocaleDateString("pt-BR") : "—"} a {c.fim ? new Date(c.fim).toLocaleDateString("pt-BR") : "—"}</td>
-              <td><code style={{ wordBreak: "break-all" }}>{origem}/responder/{c.token}</code></td>
-              <td><Link href={`/campanhas/${c.id}`}>Resultados</Link></td>
-            </tr>
-          ))}</tbody></table>
+        <h2>📋 Campanhas de avaliação</h2>
+        <p className="suave">Cada campanha gera um link para os colaboradores responderem no celular, sem login e de forma anônima.</p>
+        {campanhas.length === 0 ? <p style={{ fontSize: "1.1rem" }}>Nenhuma campanha ainda. Crie a primeira abaixo 👇</p> : (
+          <div style={{ display: "grid", gap: 16 }}>
+            {campanhas.map((c: any) => {
+              const pct = c.meta_respondentes > 0 ? Math.min(100, Math.round((c.respostas / c.meta_respondentes) * 100)) : null;
+              const link = `${origem}/responder/${c.token}`;
+              return (
+                <div key={c.id} style={{ border: "2px solid var(--borda)", borderRadius: 16, padding: 16 }}>
+                  <h3 style={{ fontSize: "1.2rem" }}>{c.titulo}{c.ativa ? "" : " (encerrada)"}</h3>
+                  <p style={{ margin: "6px 0" }}>
+                    💬 <strong>{c.respostas}</strong> resposta(s){c.meta_respondentes > 0 ? ` de ${c.meta_respondentes} esperadas (${pct}%)` : ""}
+                    {" · "}🗓️ {c.inicio ? new Date(c.inicio).toLocaleDateString("pt-BR") : "—"} a {c.fim ? new Date(c.fim).toLocaleDateString("pt-BR") : "—"}
+                  </p>
+                  {pct !== null && (
+                    <div className="barra-fundo" role="img" aria-label={`Adesão de ${pct}%`}>
+                      <div className="barra-preenchida" style={{ width: `${pct}%`, background: pct >= 70 ? "#16a34a" : pct >= 40 ? "#ca8a04" : "#dc2626" }} />
+                    </div>
+                  )}
+                  <p className="link-publico" style={{ margin: "12px 0" }}>🔗 {link}</p>
+                  <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                    <CopiarLink texto={link} />
+                    <Link href={`/campanhas/${c.id}`} className="btn">📊 Ver resultados e gráficos</Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         )}
       </div>
-      <div className="card">
-        <h2>Nova campanha</h2>
-        <form action={novaCampanha}>
-          <input type="hidden" name="empresa_id" value={empresa.id} />
-          <label>Título<input name="titulo" required placeholder="Ex.: Avaliação 2027 — 1º ciclo" /></label>
-          <label>Meta de respondentes<input name="meta" type="number" min="0" defaultValue="0" /></label>
-          <label>Início<input name="inicio" type="date" /></label>
-          <label>Fim<input name="fim" type="date" /></label>
-          <button type="submit">Criar campanha e gerar link</button>
-        </form>
+
+      <div className="grade duas">
+        <div className="card">
+          <h2>🗂️ Setores</h2>
+          <p className="suave">O colaborador escolhe o setor ao responder. Cadastre os setores antes de divulgar o link.</p>
+          {setores.length === 0
+            ? <p>Nenhum setor cadastrado ainda.</p>
+            : (
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 16 }}>
+                {setores.map((s: any) => (
+                  <span key={s.id} className="chip-topico">{s.nome} · {s.respostas} resp.</span>
+                ))}
+              </div>
+            )}
+          <form action={novoSetor} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
+            <input type="hidden" name="empresa_id" value={empresa.id} />
+            <input name="nome" placeholder="Nome do setor (ex.: Produção)" required style={{ margin: 0 }} />
+            <button type="submit" className="verde">➕ Adicionar</button>
+          </form>
+        </div>
+
+        <div className="card">
+          <h2>➕ Nova campanha</h2>
+          <form action={novaCampanha}>
+            <input type="hidden" name="empresa_id" value={empresa.id} />
+            <label>Título<input name="titulo" required placeholder="Ex.: Avaliação 2027 — 1º ciclo" /></label>
+            <label>Quantos colaboradores devem responder? (meta)<input name="meta" type="number" min="0" defaultValue="0" /></label>
+            <label>Começa em<input name="inicio" type="date" /></label>
+            <label>Termina em<input name="fim" type="date" /></label>
+            <button type="submit" className="grande verde">Criar campanha e gerar link 🔗</button>
+          </form>
+        </div>
       </div>
     </>
   );
