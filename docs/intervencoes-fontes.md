@@ -173,3 +173,144 @@ mais de respostas desfavoráveis gera prioridade própria,
 independentemente da média do tópico; prazos inviáveis e trabalho sem
 pausa com 40% ou mais geram alerta de revisão de metas, dimensionamento
 e pausas.
+
+---
+
+# Associação pergunta → fator oficial → medidas
+
+Documento de parametrização para avaliação do responsável técnico
+(Montenegro). Versão do questionário: `v1-prototipo` (21 perguntas,
+extraídas do protótipo sem alteração de texto).
+
+## Premissa
+
+O questionário não é padronizado por norma e não existe tabela oficial
+"nota → texto de intervenção". O que os materiais oficiais padronizam
+é o repertório de fatores, o processo de gestão e a hierarquia das
+medidas. A associação abaixo é parametrização nossa: cada pergunta foi
+relacionada ao(s) fator(es) oficial(is) que ela mede, e as medidas
+derivam dos exemplos oficiais e da hierarquia, com intensidade
+conforme a faixa do tópico. Cabe ao responsável técnico validar,
+ajustar ou substituir cada associação.
+
+Fontes:
+
+- **Guia MTE 2025** — Guia de Informações sobre Fatores de Risco
+  Psicossociais Relacionados ao Trabalho: lista exemplificativa de 13
+  fatores, com possíveis consequências para a saúde. Lista não
+  exaustiva.
+- **Manual do GRO/PGR 2026** — interpretação do capítulo 1.5 da NR-1,
+  exemplos práticos e formato do inventário de riscos e do plano de
+  ação (medida, cronograma, responsáveis, acompanhamento, aferição).
+- **Perguntas e Respostas NR-1 2026** — esclarecimentos orientativos;
+  questionário isolado não comprova a gestão do risco.
+- **NR-1, capítulo 1.5 (GRO)** — identificar perigos, avaliar e
+  classificar riscos, implementar medidas conforme a classificação,
+  acompanhar; inventário de riscos e plano de ação no PGR; hierarquia
+  das medidas (item 1.4.1, alínea g): eliminação do fator → proteção
+  coletiva → medidas administrativas/organização do trabalho →
+  proteção individual.
+- **NR-17, item 17.4** — organização do trabalho: normas de produção,
+  modo operatório, exigência de tempo, ritmo, conteúdo das tarefas,
+  meios técnicos, aspectos cognitivos; pausas e alternância contra
+  sobrecarga.
+
+## Tabela principal — 21 perguntas
+
+Polaridade: **negativa** = "Sempre" é a resposta desfavorável;
+**positiva** = "Nunca" é a resposta desfavorável. Resposta
+desfavorável, para fins de percentual e alerta: escore de saúde ≤ 2
+(Frequentemente/Sempre em pergunta negativa; Nunca/Raramente em
+positiva).
+
+| Nº | Pergunta | Tópico | Polaridade | Fator(es) oficial(is) — Guia MTE 2025 | Fundamento | Resposta desfavorável indica | Medidas associadas (resumo) | Alerta crítico |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | No trabalho, diferentes pessoas ou setores pedem coisas difíceis de dar conta. | Carga de Trabalho | Negativa | Excesso de demandas (sobrecarga); secundário: baixa clareza de papel | Guia: sobrecarga é fator exemplificativo ligado a transtorno mental e DORT. NR-17 17.4: normas de produção e exigência de tempo devem ser consideradas na organização do trabalho. | Demandas concorrentes sem priorização; ordens de várias fontes sem coordenação. | Regra de priorização única; canal único de demandas; eliminação/redistribuição de tarefas; dimensionamento da equipe. | Não |
+| 2 | Tenho prazos que não consigo cumprir. | Carga de Trabalho | Negativa | Excesso de demandas (sobrecarga) | Guia: metas/prazos incompatíveis com os recursos caracterizam sobrecarga. NR-17 17.4: exigência de tempo e ritmo. | Metas ou prazos incompatíveis com equipe, tempo ou meios disponíveis. | Revisar metas e prazos com margem; renegociar prazos inviáveis; dimensionar equipe à demanda; registrar no plano de ação. | **Sim — ≥ 40% desfavoráveis** |
+| 3 | Tenho coisas demais para fazer. | Carga de Trabalho | Negativa | Excesso de demandas (sobrecarga) | Guia: volume excessivo de trabalho é a manifestação central da sobrecarga. | Volume acima da capacidade da função/equipe. | Redistribuir tarefas; reforço nos picos; eliminar tarefas sem valor; revisar quadro. | Não |
+| 4 | Trabalho por muito tempo sem conseguir parar. | Carga de Trabalho | Negativa | Excesso de demandas (sobrecarga) | NR-17 17.4: pausas e alternância de atividades como medida contra sobrecarga, sem compensação por aceleração do ritmo. | Pausas inexistentes ou inviáveis na prática; jornada contínua. | Pausas programadas com cobertura; escala que viabiliza a pausa; acompanhamento de horas extras. | **Sim — ≥ 40% desfavoráveis** |
+| 5 | Tenho que acelerar meu trabalho para conseguir terminar as tarefas. | Carga de Trabalho | Negativa | Excesso de demandas (sobrecarga) | NR-17 17.4: ritmo de trabalho é elemento da organização do trabalho a considerar; aceleração como compensação é vedada na lógica das pausas. | Ritmo imposto acima do sustentável para cumprir a demanda. | Revisar ritmo/metas; meios técnicos adequados; redistribuição; acompanhamento de afastamentos e DORT. | Não |
+| 6 | Posso decidir quando fazer uma pausa. | Autonomia | Positiva | Baixo controle ou falta de autonomia | Guia: baixo controle inclui pausas controladas e nenhuma participação nas decisões sobre o próprio trabalho. NR-17 17.4: ritmo e modo operatório. | Pausa depende de autorização ou é inviável; controle externo total do ritmo. | Pausas autogeridas com cobertura combinada; combinados de equipe. | Não |
+| 7 | Posso escolher o ritmo do meu trabalho. | Autonomia | Positiva | Baixo controle ou falta de autonomia | Guia: ritmo imposto sem margem de ajuste caracteriza baixo controle. NR-17 17.4: ritmo. | Ritmo totalmente imposto por sistema, máquina ou chefia, sem margem. | Margem de ajuste de ritmo; participação nas decisões de método e ritmo; revisão de normas que engessam. | Não |
+| 8 | Posso escolher como fazer meu trabalho. | Autonomia | Positiva | Baixo controle ou falta de autonomia | Guia: ausência de participação nas decisões sobre o próprio trabalho. NR-17 17.4: modo operatório e conteúdo das tarefas. | Método totalmente prescrito, sem espaço de decisão do trabalhador. | Autonomia de método dentro de padrões de segurança/qualidade; escuta de sugestões com retorno. | Não |
+| 9 | Tenho autonomia para organizar a ordem das minhas tarefas. | Autonomia | Positiva | Baixo controle ou falta de autonomia | Guia: baixo controle sobre a organização do próprio trabalho. NR-1 1.5: participação dos trabalhadores no processo de gestão. | Ordem das tarefas imposta sem possibilidade de organização própria. | Planejamento pela própria equipe; autonomia de sequenciamento; combinados de prioridade. | Não |
+| 10 | Recebo retorno do meu chefe sobre o trabalho que faço. | Apoio da Chefia | Positiva | Falta de suporte ou apoio; secundário: baixas recompensas e reconhecimento | Guia: falta de suporte inclui liderança ausente; baixas recompensas incluem esforço não reconhecido e ausência de retorno. | Ausência de feedback; trabalhador sem referência sobre desempenho e expectativas. | Retorno frequente e estruturado; reuniões individuais periódicas; reconhecimento explícito. | Não |
+| 11 | Posso contar com meu chefe para resolver problemas. | Apoio da Chefia | Positiva | Falta de suporte ou apoio | Guia: falta de suporte é liderança inacessível ou ausente diante de dificuldades da tarefa. | Chefia inacessível; problemas sem canal de resolução. | Canal e prazo de resposta da chefia; capacitação de lideranças; revisão de abrangência de subordinados. | Não |
+| 12 | Meu chefe me dá apoio e motivação. | Apoio da Chefia | Positiva | Falta de suporte ou apoio; secundário: baixas recompensas e reconhecimento; baixa justiça organizacional | Guia: suporte, reconhecimento e justiça na distribuição de oportunidades e tratamento são fatores distintos que esta pergunta mistura. | Liderança percebida como distante, desmotivadora ou injusta. | Capacitação de lideranças em comunicação e distribuição justa; reconhecimento; canal seguro sem retaliação nas faixas críticas. | Não |
+| 13 | Quando o trabalho fica difícil, meus colegas me ajudam. | Apoio dos Colegas | Positiva | Falta de suporte ou apoio (pares) | Guia: falta de suporte abrange ausência de apoio de colegas, não só da chefia. | Isolamento prático diante de dificuldade; cada um por si. | Regras de cobertura mútua; metas coletivas; integração com colega de referência. | Não |
+| 14 | Posso contar com o respeito dos meus colegas. | Apoio dos Colegas | Positiva | Maus relacionamentos; secundário: assédio de qualquer natureza | Guia: maus relacionamentos são conflitos e desrespeito recorrentes; assédio é conduta vexatória/humilhante — a pergunta mede o ambiente, não o ato. | Ambiente de desrespeito entre pares; risco de escalada para assédio. | Código de conduta; mediação de conflitos; canal de relato com retorno. | Não |
+| 15 | Meus colegas estão dispostos a ouvir meus problemas do trabalho. | Apoio dos Colegas | Positiva | Falta de suporte ou apoio (pares); secundário: trabalho remoto e isolado | Guia: suporte entre pares e isolamento são fatores relacionados; a pergunta capta disponibilidade percebida, não isolamento físico. | Falta de escuta entre pares; isolamento social no trabalho. | Integração estruturada; rotinas de passagem de turno; atenção a postos isolados/remotos. | Não |
+| 16 | No trabalho já sofri com palavras grosseiras ou atitudes de assédio. | Ambiente e Clareza | Negativa | Assédio de qualquer natureza | Guia: assédio (moral, sexual, psicológico) é fator próprio, ligado a transtorno mental. NR-1 1.5: perigo identificado exige medida e registro no inventário/plano de ação. | Ocorrência relatada de conduta de assédio — fato, não só percepção de clima. | Código de conduta com exemplos e consequências; canal sigiloso com apuração e retorno; proteção contra retaliação; ação imediata na faixa crítica. | **Sim — ≥ 20% desfavoráveis** |
+| 17 | Já houve atrito ou desentendimento entre colegas. | Ambiente e Clareza | Negativa | Maus relacionamentos | Guia: conflitos interpessoais recorrentes caracterizam maus relacionamentos. | Conflitos entre pares já ocorridos; pode ser episódio isolado ou padrão — a pergunta não distingue frequência nem gravidade. | Mediação registrada; regras de convivência; intervenção nas causas organizacionais (escalas, disputa por recursos). | Não |
+| 18 | Os relacionamentos no trabalho são tensos. | Ambiente e Clareza | Negativa | Maus relacionamentos; secundário: assédio de qualquer natureza | Guia: tensão relacional persistente compõe maus relacionamentos e pode sinalizar ambiente propício a assédio. | Clima relacional deteriorado de forma contínua. | Diagnóstico por setor; mediação; código de conduta; formação de lideranças. | Não |
+| 19 | Sei claramente o que esperam de mim no trabalho. | Ambiente e Clareza | Positiva | Baixa clareza de papel ou função | Guia: baixa clareza é indefinição de responsabilidades, metas e expectativas. | Expectativas indefinidas ou contraditórias sobre a função. | Descrição de função e expectativas por escrito; alinhamento com a chefia; eliminação de ordens contraditórias. | Não |
+| 20 | As orientações que recebo para executar minhas atividades são claras. | Ambiente e Clareza | Positiva | Baixa clareza de papel ou função; secundário: trabalho em condições de difícil comunicação | Guia: clareza de papel e comunicação difícil são fatores distintos; esta pergunta mistura instrução da tarefa com qualidade da comunicação. | Instruções vagas, contraditórias ou canal de comunicação falho. | Padrões de instrução; confirmação de entendimento; canal de comunicação funcional. | Não |
+| 21 | Quando há mudanças, recebo explicação de como elas vão funcionar. | Ambiente e Clareza | Positiva | Má gestão de mudanças organizacionais | Guia: mudança sem informação, sem treinamento e sem tempo de adaptação caracteriza má gestão de mudanças, ligada a transtorno mental e DORT. | Mudanças impostas sem comunicação prévia nem preparo. | Comunicação prévia de mudanças; treinamento antes da implantação; período de adaptação; escuta dos afetados. | Não |
+
+## Parametrização do cálculo
+
+| Parâmetro | Regra implementada | Origem |
+| --- | --- | --- |
+| Escala de resposta | Nunca = 0; Raramente = 2; Às vezes = 5; Frequentemente = 8; Sempre = 10 | Protótipo; intervalos desiguais (2, 3, 3, 2) a validar |
+| Escore de saúde do item | Pergunta positiva: valor. Pergunta negativa: 10 − valor. 10 = cenário mais saudável | Parametrização nossa |
+| Nota do tópico | Média dos escores de saúde de todas as respostas do tópico | Parametrização nossa |
+| Faixas de classificação | 8,0–10 → 1/5 Muito Favorável; 6,0–7,9 → 2/5 Satisfatória; 4,0–5,9 → 3/5 Atenção Moderada; 2,0–3,9 → 4/5 Atenção Alta; 0–1,9 → 5/5 Crítica | Parametrização nossa |
+| Resposta desfavorável | Escore de saúde ≤ 2 (Frequentemente/Sempre em negativa; Nunca/Raramente em positiva) | Parametrização nossa |
+| Intensidade da intervenção | 1/5–2/5: manter e monitorar. 3/5: ajustes organizacionais. 4/5: intervenção estrutural com responsáveis e prazos no plano de ação. 5/5: intervenção imediata, prazo curto, acompanhamento próximo até a reavaliação | Hierarquia NR-1 1.4.1 + formato do plano de ação (Manual GRO/PGR 2026); gradação nossa |
+| Alerta por pergunta crítica | Assédio (nº 16) ≥ 20% desfavoráveis; prazos inviáveis (nº 2) e trabalho sem pausa (nº 4) ≥ 40% — alerta próprio mesmo com tópico em faixa boa | Parametrização nossa |
+| Corte por setor | Exibido apenas com mínimo de 5 respondentes no setor; abaixo disso, oculto com explicação | Proteção de anonimato; valor nosso |
+| Anonimato | Sem nome, documento, e-mail, função ou IP; apenas setor e respostas | Desenho do sistema |
+| Edição das propostas | Gestor/responsável técnico edita o texto por tópico; edição salva por campanha e prevalece no relatório; apagar restaura a sugestão | Desenho do sistema |
+
+## Cobertura dos 13 fatores do Guia MTE 2025
+
+| Fator oficial | Coberto por | Situação |
+| --- | --- | --- |
+| Assédio de qualquer natureza | Pergunta 16 (direta); 14 e 18 (ambiente) | Coberto |
+| Má gestão de mudanças organizacionais | Pergunta 21 | Coberto por item único |
+| Baixa clareza de papel ou função | Perguntas 19, 20; secundário na 1 | Coberto |
+| Baixas recompensas e reconhecimento | Perguntas 10 e 12 (secundário) | Parcial — nenhum item direto sobre recompensa/remuneração |
+| Falta de suporte ou apoio | Perguntas 10, 11, 12 (chefia); 13, 15 (colegas) | Coberto |
+| Baixo controle ou falta de autonomia | Perguntas 6, 7, 8, 9 | Coberto |
+| Baixa justiça organizacional | Pergunta 12 (secundário, misturado) | Parcial — nenhum item direto sobre justiça em escalas, promoções, distribuição |
+| Eventos violentos ou traumáticos | Nenhuma | **Não coberto** — avaliar por outros meios (histórico de ocorrências, natureza da atividade) |
+| Baixa demanda (subcarga) | Nenhuma direta; tópico Carga mede o polo oposto | **Não coberto** — nota boa em Carga não exclui subcarga |
+| Excesso de demandas (sobrecarga) | Perguntas 1–5 | Coberto |
+| Maus relacionamentos | Perguntas 14, 17, 18; secundário na 15 | Coberto |
+| Trabalho em condições de difícil comunicação | Pergunta 20 (secundário, misturado) | Parcial — nenhum item direto sobre canal/meios de comunicação |
+| Trabalho remoto e isolado | Pergunta 15 (secundário, percepção) | Parcial — nenhum item sobre posto isolado, trabalho remoto ou contato de emergência |
+
+## Pontos para avaliação do responsável técnico
+
+1. **Valores da escala**: manter 0/2/5/8/10 (intervalos desiguais,
+   herdados do protótipo) ou adotar escala linear 0/2,5/5/7,5/10.
+   Afeta todas as notas e faixas.
+2. **Faixas x/5**: os cortes 8/6/4/2 são proposta nossa, sem base
+   normativa. Confirmar ou recalibrar com a experiência de campo.
+3. **Ambiente e Clareza mistura cinco fatores** (assédio, relações,
+   clareza, mudanças, comunicação) em uma nota só. Separar em
+   Relacionamentos, Clareza de Papel e Mudanças — como no HSE-IT —
+   daria leitura mais precisa, ao custo de mudar o questionário.
+4. **Perguntas que misturam fatores**: nº 1 (sobrecarga + clareza),
+   nº 12 (suporte + reconhecimento + justiça), nº 14 (relações +
+   assédio), nº 20 (clareza + comunicação). A associação principal
+   adotada está na tabela; confirmar.
+5. **Fatores sem cobertura**: eventos violentos ou traumáticos e
+   subcarga não são medidos; recompensas, justiça organizacional,
+   comunicação difícil e trabalho remoto/isolado só aparecem de forma
+   secundária. Decidir: incluir perguntas, avaliar por outros meios
+   no GRO-P, ou registrar como fora do escopo do instrumento.
+6. **Limites de alerta**: assédio ≥ 20%, prazos e pausa ≥ 40% são
+   valores nossos. Confirmar se o limite de assédio deve ser menor
+   (qualquer ocorrência relevante) e se outras perguntas merecem
+   alerta próprio.
+7. **Pergunta 17** ("já houve atrito") mede ocorrência passada, não
+   frequência atual; respondida com escala de frequência, pode
+   inflar o tópico. Avaliar reformulação ou peso menor.
+8. **Pergunta 16** também é de ocorrência ("já sofri") em escala de
+   frequência; o alerta por percentual depende dessa leitura.
+9. **Corte mínimo de setor (5)**: confirmar o valor frente ao tamanho
+   típico das equipes atendidas — anonimato versus utilidade do corte.
+10. **Textos das medidas**: redação nossa a partir dos exemplos
+    oficiais; validar conteúdo, intensidade por faixa e adequação ao
+    porte das empresas atendidas.
