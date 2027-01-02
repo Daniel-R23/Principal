@@ -39,22 +39,57 @@ textos prontos de intervenção por nota de questionário:
   repercussão sobre a saúde (item 17.4.4). Pausas e alternância de
   atividades são medidas previstas contra sobrecarga, sem compensação
   por aceleração do ritmo.
-- As orientações do MTE (Guia de informações sobre os fatores de riscos
-  psicossociais relacionados ao trabalho, 2025; Manual de interpretação
-  e aplicação do capítulo 1.5 da NR-1/GRO) listam fatores exemplificativos
-  (sobrecarga, baixo controle/autonomia, falta de apoio, baixa clareza de
-  papel, má gestão de mudanças, assédio, más relações etc.) e deixam
-  claro que **não há ferramenta, metodologia ou instrumento oficial
-  único** imposto pela NR-1, nem checklist nacional padronizado de
-  intervenções: quem determina os meios é a organização, com método
-  tecnicamente fundamentado e registrado; questionário sozinho não
-  comprova a gestão do risco.
+- Os materiais oficiais do MTE são orientativos e não criam tabela
+  nota → intervenção:
+  1. **Guia de Informações sobre Fatores de Risco Psicossociais
+     Relacionados ao Trabalho (2025)** — lista **exemplificativa** de 13
+     fatores: assédio de qualquer natureza; má gestão de mudanças
+     organizacionais; baixa clareza de papel ou função; baixas
+     recompensas e reconhecimento; falta de suporte ou apoio; baixo
+     controle ou falta de autonomia; baixa justiça organizacional;
+     eventos violentos ou traumáticos; baixa demanda (subcarga); excesso
+     de demandas (sobrecarga); maus relacionamentos; trabalho em
+     condições de difícil comunicação; trabalho remoto e isolado. A
+     lista não esgota os fatores possíveis.
+  2. **Manual do GRO/PGR (2026)** — interpretação e aplicação do
+     capítulo 1.5 da NR-1, com exemplos práticos e o formato esperado do
+     inventário de riscos e do plano de ação.
+  3. **Perguntas e Respostas sobre o capítulo 1.5 da NR-1 (2026)** —
+     esclarecimentos de caráter orientativo.
+  Nenhum deles impõe ferramenta, metodologia ou instrumento oficial
+  único, nem checklist nacional padronizado de intervenções: quem
+  determina os meios é a organização, com método tecnicamente
+  fundamentado e registrado; questionário sozinho não comprova a gestão
+  do risco.
 
 Conclusão honesta: **não existe tabela oficial "nota → texto de
 intervenção"**. O que é padronizado é a obrigação de ter medidas de
 prevenção no plano de ação, na hierarquia acima, com responsável, prazo
 e acompanhamento. Os textos sugeridos pelo sistema são uma biblioteca
 parametrizada nossa, a validar e adaptar pelo responsável técnico.
+
+## Alinhamento aos 13 fatores do Guia do MTE (2025)
+
+A biblioteca é parametrizada nossa; o alinhamento abaixo apenas relaciona
+cada tópico do questionário aos fatores exemplificativos do Guia, para a
+validação do responsável técnico. Não transforma texto nosso em texto
+oficial.
+
+| Tópico do questionário | Fatores do Guia relacionados |
+| --- | --- |
+| Carga de Trabalho | Excesso de demandas (sobrecarga); baixa demanda (subcarga) |
+| Autonomia | Baixo controle no trabalho ou falta de autonomia |
+| Apoio da Chefia | Falta de suporte ou apoio; baixas recompensas e reconhecimento; baixa justiça organizacional |
+| Apoio dos Colegas | Falta de suporte ou apoio; maus relacionamentos; trabalho remoto e isolado |
+| Ambiente e Clareza | Assédio de qualquer natureza; baixa clareza de papel ou função; má gestão de mudanças organizacionais; maus relacionamentos; trabalho em condições de difícil comunicação |
+
+Fatores do Guia sem cobertura direta no questionário atual — eventos
+violentos ou traumáticos e, parcialmente, trabalho remoto e isolado —
+devem ser avaliados pelo responsável técnico por outros meios quando
+aplicáveis à empresa. Os exemplos práticos de medidas organizacionais
+do Manual do GRO/PGR (2026) orientam o formato das ações sugeridas
+(medida, responsável, prazo e acompanhamento no plano de ação), sem que
+os textos da biblioteca sejam transcrições oficiais.
 
 ## De onde veio cada parte da biblioteca (`lib/intervencoes.ts`)
 
@@ -88,10 +123,11 @@ parametrizada nossa, a validar e adaptar pelo responsável técnico.
    tópico estiver em faixa boa (assédio não pode sumir na média).
 3. O gestor/responsável técnico pode editar o texto de cada tópico
    (fica salvo por campanha; apagar restaura a sugestão).
-4. A tela deixa explícito: "propostas sugeridas — validar com o
-   responsável técnico". O sistema não promete conformidade automática;
-   análise, medidas do plano de ação e assinatura são do responsável
-   técnico designado, e a responsabilidade legal é da empresa.
+4. A tela e o relatório apresentam as propostas como sugestões sujeitas
+   à validação do responsável técnico. O sistema não promete
+   conformidade automática; análise, medidas do plano de ação e
+   assinatura são do responsável técnico designado, e a
+   responsabilidade legal é da empresa.
 
 ## Fontes consultadas (01/01/2027)
 

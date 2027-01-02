@@ -234,3 +234,30 @@ textarea.intervencao-texto { min-height: 150px; }
 }
 .vazio { text-align: left; padding: 28px 22px; }
 .vazio h2 { margin-bottom: 6px; }
+
+/* --- Relatório impresso / PDF --- */
+.somente-impressao { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  body { background: #fff; font-size: 12.5px; }
+  .topo, .rodape, .trilha, .nao-imprimir, details, button, .btn { display: none !important; }
+  main { max-width: none; padding: 0; }
+  .card { border: 1px solid #c9d3dc; break-inside: avoid; margin-bottom: 12px; padding: 14px 16px; }
+  .grade { gap: 12px; margin-bottom: 12px; }
+  h1 { font-size: 1.35rem; }
+  h2 { font-size: 1.05rem; }
+  .somente-impressao { display: block; }
+  .cabecalho-relatorio {
+    border-bottom: 3px solid var(--institucional); padding-bottom: 12px; margin-bottom: 16px;
+  }
+  .cabecalho-relatorio .titulo-sistema {
+    font-size: .82rem; font-weight: 700; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--institucional); margin: 0 0 4px;
+  }
+  .cabecalho-relatorio table { width: auto; margin-top: 8px; }
+  .cabecalho-relatorio td { border: 0; padding: 2px 18px 2px 0; }
+  .cabecalho-relatorio td:first-child { color: var(--suave); font-weight: 600; }
+  .assinatura { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .assinatura .linha { border-top: 1px solid var(--texto); padding-top: 6px; margin-top: 48px; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

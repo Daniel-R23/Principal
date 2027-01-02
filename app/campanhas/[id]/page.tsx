@@ -9,6 +9,7 @@ import { gerarIntervencoes, intervencaoParaTexto } from "@/lib/intervencoes";
 import { AnelAdesao, BarrasTopicos, RadarTopicos, DistribuicaoPergunta, MapaCalorSetores, SeloFaixa } from "./graficos";
 import CopiarLink from "@/app/components/copiar";
 import { IconeAlerta, IconeConfere } from "@/app/components/icones";
+import ExportarPdf from "@/app/components/imprimir";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +37,7 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const q = sql();
   const [campanha] = await q`
-    select c.id, c.titulo, c.token, c.meta_respondentes, c.empresa_id, e.nome as empresa
+    select c.id, c.titulo, c.token, c.meta_respondentes, c.inicio, c.fim, c.empresa_id, e.nome as empresa
     from campanhas c join empresas e on e.id = c.empresa_id where c.id = ${id}`;
   if (!campanha) notFound();
 
@@ -137,12 +138,34 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
         <Link href="/dashboard">Empresas</Link> /{" "}
         <Link href={`/empresas/${campanha.empresa_id}`}>{campanha.empresa}</Link> / {campanha.titulo}
       </p>
-      <div className="cabecalho-pagina">
-        <h1>{campanha.titulo}</h1>
-        <p className="contexto">{campanha.empresa} · Resultados da avaliação de riscos psicossociais</p>
+      <div className="cabecalho-pagina" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12 }}>
+        <div>
+          <h1>{campanha.titulo}</h1>
+          <p className="contexto">{campanha.empresa} · Resultados da avaliação de riscos psicossociais</p>
+        </div>
+        <span className="nao-imprimir">
+          <ExportarPdf nomeArquivo={`relatorio-riscos-psicossociais-${campanha.empresa}-${campanha.titulo}`.toLowerCase().replace(/[^a-z0-9]+/gi, "-")} />
+        </span>
       </div>
 
-      <div className="card">
+      <div className="somente-impressao cabecalho-relatorio">
+        <p className="titulo-sistema">Avaliação de Riscos Psicossociais — Relatório de resultados</p>
+        <h1>{campanha.titulo}</h1>
+        <table>
+          <tbody>
+            <tr><td>Empresa</td><td>{campanha.empresa}</td></tr>
+            <tr><td>Período da campanha</td><td>
+              {campanha.inicio ? new Date(campanha.inicio).toLocaleDateString("pt-BR") : "não definido"}
+              {" a "}
+              {campanha.fim ? new Date(campanha.fim).toLocaleDateString("pt-BR") : "não definido"}
+            </td></tr>
+            <tr><td>Data de emissão</td><td>{new Date().toLocaleDateString("pt-BR")}</td></tr>
+            <tr><td>Respostas</td><td>{total}{meta > 0 ? ` de ${meta} esperadas (adesão de ${Math.min(100, Math.round((total / meta) * 100))}%)` : ""}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div className="card nao-imprimir">
         <h2>Link do questionário</h2>
         <p className="legenda">Acesso sem login. Respostas anônimas.</p>
         <p className="link-publico" style={{ margin: "0 0 12px" }}>{link}</p>
@@ -253,11 +276,15 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
                       {editado && <span className="selo-faixa selo-neutro">Texto editado pelo gestor</span>}
                     </h3>
                     {i.alertas.map((a, k) => <p key={k} className="erro" style={{ margin: "10px 0" }}>{a}</p>)}
-                    <ul>
-                      {i.acoes.map((a, k) => (
-                        <li key={k}><span className="tipo-medida">[{a.tipo}]</span> {a.texto}</li>
-                      ))}
-                    </ul>
+                    {editado ? (
+                      <p style={{ whiteSpace: "pre-wrap", margin: "10px 0" }}>{editado}</p>
+                    ) : (
+                      <ul>
+                        {i.acoes.map((a, k) => (
+                          <li key={k}><span className="tipo-medida">[{a.tipo}]</span> {a.texto}</li>
+                        ))}
+                      </ul>
+                    )}
                     <details>
                       <summary>Editar texto deste tópico</summary>
                       <form action={salvarIntervencao}>
@@ -335,7 +362,27 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
         </>
       )}
 
-      <p className="aviso">
+      <div className="card somente-impressao">
+        <h2>Nota metodológica</h2>
+        <p style={{ margin: 0 }}>
+          Questionário anônimo com 21 itens em cinco tópicos, escala de
+          frequência de cinco pontos (Nunca = 0, Raramente = 2, Às vezes = 5,
+          Frequentemente = 8, Sempre = 10). A nota de cada tópico é a média
+          dos escores de saúde dos itens (itens negativos invertidos), de 0
+          (pior situação) a 10 (melhor situação), classificada em faixas de
+          1/5 (muito favorável) a 5/5 (crítica). Cortes por setor são
+          exibidos apenas com {MINIMO_SETOR} ou mais respondentes, para
+          preservar o anonimato. As propostas de intervenção são sugestões
+          parametrizadas, sujeitas à validação do responsável técnico e à
+          inclusão no plano de ação do PGR (NR-1/GRO e NR-17).
+        </p>
+        <div className="assinatura">
+          <div><div className="linha">Responsável técnico (nome e registro)</div></div>
+          <div><div className="linha">Assinatura e data</div></div>
+        </div>
+      </div>
+
+      <p className="aviso nao-imprimir">
         Escala, faixas de classificação e biblioteca de intervenções em
         validação com o responsável técnico. A análise, o plano de ação e a
         assinatura são de responsabilidade do profissional designado.
