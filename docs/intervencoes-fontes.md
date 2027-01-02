@@ -144,3 +144,32 @@ os textos da biblioteca sejam transcrições oficiais.
 
 Antes do uso comercial, reconferir os textos oficiais vigentes da NR-1,
 da NR-17 e do manual/guia do MTE.
+
+## Correspondência tópico → fator oficial → medidas por faixa
+
+Construída pelo sistema a partir dos fatores exemplificativos do Guia do
+MTE (2025), da hierarquia de medidas da NR-1 (eliminar → proteção
+coletiva → organização do trabalho → proteção individual), dos exemplos
+práticos e do formato do plano de ação do Manual do GRO/PGR (2026), dos
+esclarecimentos orientativos de Perguntas e Respostas sobre o capítulo
+1.5 da NR-1 (2026) e da organização do trabalho na NR-17 (item 17.4).
+A intensidade escala com a faixa: 1/5–2/5 manter e monitorar; 3/5
+ajustes organizacionais; 4/5 intervenção estrutural com responsáveis e
+prazos no plano de ação; 5/5 intervenção imediata, prazo curto e
+acompanhamento próximo até a reavaliação. **A redação das medidas é
+nossa**, a validar pelo responsável técnico; as fontes citadas são a
+base de cada medida, não transcrição oficial.
+
+| Tópico | Fator(es) oficial(is) — Guia MTE 2025 | Medidas por faixa (resumo) | Base |
+| --- | --- | --- | --- |
+| Carga de Trabalho | Excesso de demandas (sobrecarga); baixa demanda (subcarga) | 1–2: manter, monitorar picos e horas extras. 3: revisar metas/prazos com margem, pausas reais, eliminar/redistribuir tarefas. 4: renegociar prazos inviáveis, pausas programadas, dimensionar equipe à demanda, regra de priorização, registro no plano de ação. 5: suspender/reduzir metas incompatíveis, escuta registrada dos trabalhadores, acompanhamento semanal de horas extras, faltas e afastamentos. | Guia (fator); NR-17 17.4 (ritmo, exigência de tempo, pausas); NR-1 1.4.1/1.5.7 (hierarquia e plano de ação); Manual GRO/PGR (exemplos e formato) |
+| Autonomia | Baixo controle no trabalho ou falta de autonomia | 1–2: manter combinados de pausa/ordem, escuta de sugestões com retorno. 3: participação nas decisões de método, ordem e ritmo; pausas autogeridas com cobertura. 4: planejamento pela própria equipe, revisão de normas que engessam sem justificativa, capacitação de lideranças. 5: redesenho da organização do trabalho com participação dos trabalhadores e acompanhamento mensal. | Guia (fator); NR-17 17.4 (modo operatório, ritmo, conteúdo das tarefas); NR-1 1.5.3.2 (participação dos trabalhadores) |
+| Apoio da Chefia | Falta de suporte ou apoio; baixas recompensas e reconhecimento; baixa justiça organizacional | 1–2: reconhecimento e reuniões regulares de alinhamento. 3: retorno frequente sobre o trabalho, canal e prazo de resposta da chefia. 4: capacitação de lideranças em comunicação e distribuição justa, reuniões individuais periódicas, revisão de abrangência de subordinados. 5: capacitação obrigatória, canal seguro sem retaliação, avaliação de conduta com RH/responsável técnico, reavaliação em ciclo curto. | Guia (fatores); Manual GRO/PGR (medidas organizacionais e plano de ação); NR-1 1.5.3.2 |
+| Apoio dos Colegas | Falta de suporte ou apoio; maus relacionamentos; trabalho remoto e isolado | 1–2: integração de novos funcionários com colega de referência. 3: regras de cobertura mútua, metas coletivas. 4: revisão de escalas que isolam ou geram disputa, mediação registrada de conflitos. 5: intervenção nas causas organizacionais do isolamento/conflito, integração estruturada, canal seguro de relato com retorno. | Guia (fatores); Manual GRO/PGR (exemplos práticos); NR-1 1.4.1 (hierarquia) |
+| Ambiente e Clareza | Assédio de qualquer natureza; baixa clareza de papel ou função; má gestão de mudanças; maus relacionamentos; difícil comunicação | 1–2: combinados internos explícitos, descrições de função atualizadas, comunicação prévia de mudanças. 3: responsabilidades por escrito, explicação prévia de mudanças com adaptação, código de conduta e canais de relato. 4: código de conduta com exemplos e consequências, canal sigiloso com apuração e retorno, eliminação de ordens contraditórias. 5: ação imediata contra assédio com proteção contra retaliação, reorganização de papéis e comunicação de mudanças, formação de lideranças e equipe, acompanhamento mensal. | Guia (fatores); NR-1 1.5 (inventário e plano de ação); Manual GRO/PGR; Perguntas e Respostas NR-1 2026 (orientativo) |
+
+Alertas por item crítico (redação e limites nossos): assédio com 20% ou
+mais de respostas desfavoráveis gera prioridade própria,
+independentemente da média do tópico; prazos inviáveis e trabalho sem
+pausa com 40% ou mais geram alerta de revisão de metas, dimensionamento
+e pausas.

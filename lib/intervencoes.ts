@@ -1,5 +1,9 @@
-// Biblioteca de propostas de intervenção — PROPOSTA a validar com Montenegro
-// (responsável técnico). A norma (NR-1, cap. 1.5/GRO; NR-17) padroniza o
+// Biblioteca de propostas de intervenção — correspondência construída
+// entre cada tópico do questionário, os fatores exemplificativos do Guia
+// do MTE (2025) e medidas de prevenção com intensidade proporcional à
+// faixa x/5. Redação nossa, a validar com Montenegro (responsável
+// técnico); nenhum texto abaixo é transcrição oficial. A norma (NR-1,
+// cap. 1.5/GRO; NR-17) padroniza o
 // PROCESSO: identificar perigos, avaliar/classificar riscos, registrar no
 // inventário e definir medidas de prevenção no plano de ação do PGR, com
 // cronograma, responsáveis, acompanhamento e aferição de resultados,
@@ -24,6 +28,7 @@ export type AcaoSugerida = { texto: string; tipo: TipoMedida };
 
 export type IntervencaoTopico = {
   topico: string;
+  fatoresOficiais: string[];
   escore: number;
   nivel: number; // 1 (muito favorável) .. 5 (crítica)
   rotulo: string;
@@ -33,9 +38,38 @@ export type IntervencaoTopico = {
 };
 
 const MANTER: AcaoSugerida[] = [
-  { texto: "Manter as práticas atuais deste tópico e registrar o que está funcionando, para não se perder em mudanças de equipe ou de gestão.", tipo: "Acompanhamento" },
-  { texto: "Reavaliar no próximo ciclo e acompanhar indicadores (faltas, rotatividade, horas extras) para confirmar que a situação continua boa.", tipo: "Acompanhamento" },
+  { texto: "Manter as práticas atuais deste tópico e registrar o que está funcionando, para preservação em mudanças de equipe ou de gestão.", tipo: "Acompanhamento" },
+  { texto: "Reavaliar no próximo ciclo e acompanhar indicadores (faltas, rotatividade, horas extras) para verificar a manutenção da situação.", tipo: "Acompanhamento" },
 ];
+
+// Correspondência tópico -> fatores exemplificativos do Guia de
+// Informações sobre Fatores de Risco Psicossociais Relacionados ao
+// Trabalho (MTE, 2025). Tabela completa e fontes em
+// docs/intervencoes-fontes.md.
+export const FATORES_OFICIAIS: Record<string, string[]> = {
+  "Carga de Trabalho": [
+    "Excesso de demandas no trabalho (sobrecarga)",
+    "Baixa demanda no trabalho (subcarga)",
+  ],
+  "Autonomia": ["Baixo controle no trabalho ou falta de autonomia"],
+  "Apoio da Chefia": [
+    "Falta de suporte ou apoio no trabalho",
+    "Baixas recompensas e reconhecimento",
+    "Baixa justiça organizacional",
+  ],
+  "Apoio dos Colegas": [
+    "Falta de suporte ou apoio no trabalho",
+    "Maus relacionamentos no local de trabalho",
+    "Trabalho remoto e isolado",
+  ],
+  "Ambiente e Clareza": [
+    "Assédio de qualquer natureza no trabalho",
+    "Baixa clareza de papel ou função",
+    "Má gestão de mudanças organizacionais",
+    "Maus relacionamentos no local de trabalho",
+    "Trabalho em condições de difícil comunicação",
+  ],
+};
 
 // Biblioteca por tópico e faixa (nível 1..5). Níveis 4–5 reaproveitam e
 // expandem os textos "ruim" do protótipo; nível 3 expande os "medio".
@@ -56,6 +90,7 @@ export const BIBLIOTECA: Record<string, Record<number, AcaoSugerida[]>> = {
       { texto: "Instituir pausas oficiais de 10 min a cada 90 min de trabalho contínuo, computadas como tempo de trabalho.", tipo: "Organização do trabalho" },
       { texto: "Dimensionar a equipe para a demanda real: redistribuir tarefas, contratar reforço ou reduzir o escopo até a carga caber na jornada.", tipo: "Eliminar o fator de risco" },
       { texto: "Criar regra clara de priorização: quem pode pedir o quê, por qual canal, e o que espera quando há conflito de pedidos.", tipo: "Proteção coletiva" },
+      { texto: "Registrar medidas, responsáveis e prazos no plano de ação do PGR e reavaliar o tópico no ciclo seguinte.", tipo: "Acompanhamento" },
     ],
     5: [
       { texto: "Intervenção imediata na organização do trabalho: suspender ou reduzir metas/prazos incompatíveis com a equipe disponível até nova avaliação.", tipo: "Eliminar o fator de risco" },
@@ -98,7 +133,7 @@ export const BIBLIOTECA: Record<string, Record<number, AcaoSugerida[]>> = {
     4: [
       { texto: "Realizar treinamento de comunicação e liderança para as chefias (escuta, feedback, distribuição justa de tarefas).", tipo: "Proteção coletiva" },
       { texto: "Implementar reuniões de feedback 1:1 periódicas entre chefia e cada colaborador.", tipo: "Organização do trabalho" },
-      { texto: "Revisar a carga e o número de subordinados por chefia: liderança sobrecarregada não consegue apoiar.", tipo: "Eliminar o fator de risco" },
+      { texto: "Revisar a carga e o número de subordinados por chefia: condição necessária para o exercício do apoio à equipe.", tipo: "Eliminar o fator de risco" },
     ],
     5: [
       { texto: "Plano imediato de apoio à liderança: treinamento obrigatório de comunicação não violenta e gestão de pessoas para as chefias do setor.", tipo: "Proteção coletiva" },
@@ -110,11 +145,11 @@ export const BIBLIOTECA: Record<string, Record<number, AcaoSugerida[]>> = {
   "Apoio dos Colegas": {
     1: MANTER,
     2: [
-      { texto: "Desenvolver um programa de 'padrinhos/madrinhas' para apoiar novos funcionários na integração.", tipo: "Organização do trabalho" },
+      { texto: "Desenvolver um programa de integração de novos funcionários, com colega de referência designado.", tipo: "Organização do trabalho" },
       { texto: "Manter momentos de integração da equipe dentro da jornada, sem custo para o trabalhador.", tipo: "Acompanhamento" },
     ],
     3: [
-      { texto: "Criar combinados de ajuda mútua nos picos de trabalho (quem cobre quem, como pedir ajuda sem constrangimento).", tipo: "Organização do trabalho" },
+      { texto: "Criar regras de cobertura mútua nos picos de trabalho, com canal definido para solicitação de apoio.", tipo: "Organização do trabalho" },
       { texto: "Incluir metas coletivas de equipe, e não só individuais, para reduzir competição interna.", tipo: "Organização do trabalho" },
     ],
     4: [
@@ -123,7 +158,7 @@ export const BIBLIOTECA: Record<string, Record<number, AcaoSugerida[]>> = {
     ],
     5: [
       { texto: "Intervir nas causas organizacionais do isolamento/conflito: escalas, divisão de tarefas, metas que colocam colegas em competição e falta de cobertura.", tipo: "Eliminar o fator de risco" },
-      { texto: "Programa estruturado de integração (team building com objetivo, padrinhos/madrinhas, metas coletivas) com responsáveis e prazos.", tipo: "Proteção coletiva" },
+      { texto: "Programa estruturado de integração (integração estruturada, colega de referência para novos funcionários e metas coletivas) com responsáveis e prazos.", tipo: "Proteção coletiva" },
       { texto: "Garantir canal seguro de relato de desrespeito entre colegas, com retorno a quem relatou.", tipo: "Organização do trabalho" },
     ],
   },
@@ -164,7 +199,7 @@ export const PERGUNTAS_CRITICAS: { trecho: string; limitePct: number; alerta: st
     trecho: "prazos que não consigo cumprir",
     limitePct: 40,
     alerta:
-      "Prazos inviáveis relatados por grande parte da equipe: revisar metas/prazos e dimensionamento antes de cobrar desempenho.",
+      "Prazos inviáveis relatados por grande parte da equipe: revisar metas/prazos e dimensionamento antes de exigir cumprimento de metas.",
   },
   {
     trecho: "sem conseguir parar",
@@ -211,6 +246,7 @@ export function gerarIntervencoes(topicos: ResumoTopico[]): IntervencaoTopico[] 
       }
       return {
         topico: t.nome,
+        fatoresOficiais: FATORES_OFICIAIS[t.nome] ?? [],
         escore: t.escore,
         nivel: t.nivel,
         rotulo: t.rotulo,

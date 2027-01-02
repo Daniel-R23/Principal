@@ -275,6 +275,9 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
                       </span>
                       {editado && <span className="selo-faixa selo-neutro">Texto editado pelo gestor</span>}
                     </h3>
+                    <p className="legenda" style={{ margin: "6px 0 0" }}>
+                      Fatores relacionados (Guia MTE, 2025): {i.fatoresOficiais.join("; ")}.
+                    </p>
                     {i.alertas.map((a, k) => <p key={k} className="erro" style={{ margin: "10px 0" }}>{a}</p>)}
                     {editado ? (
                       <p style={{ whiteSpace: "pre-wrap", margin: "10px 0" }}>{editado}</p>
