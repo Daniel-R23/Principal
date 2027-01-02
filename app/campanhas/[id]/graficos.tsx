@@ -74,45 +74,70 @@ export function BarrasTopicos({ topicos }: { topicos: TopicoGrafico[] }) {
   );
 }
 
-// Visão geral: radar dos tópicos, escala 0–10.
+// Visão geral: radar dos tópicos, escala 0–10. Geometria com margem
+// generosa para os rótulos: viewBox 440x360, âncoras laterais conforme
+// a posição do vértice e nomes completos em até duas linhas, de modo
+// que nenhum texto seja cortado ou sobreposto em desktop, mobile ou
+// impressão. A legenda da escala fica fora do SVG, no cartão.
+const LINHAS_TOPICO: Record<string, string[]> = {
+  "Carga de Trabalho": ["Carga de", "Trabalho"],
+  "Autonomia": ["Autonomia"],
+  "Apoio da Chefia": ["Apoio da", "Chefia"],
+  "Apoio dos Colegas": ["Apoio dos", "Colegas"],
+  "Ambiente e Clareza": ["Ambiente e", "Clareza"],
+};
+
 export function RadarTopicos({ topicos }: { topicos: TopicoGrafico[] }) {
-  const cx = 170, cy = 160, raio = 105;
+  const cx = 220, cy = 188, raio = 116;
+  const angulo = (i: number) => (Math.PI * 2 * i) / topicos.length - Math.PI / 2;
   const ponto = (i: number, valor: number) => {
-    const ang = (Math.PI * 2 * i) / topicos.length - Math.PI / 2;
+    const ang = angulo(i);
     return [cx + (raio * valor / 10) * Math.cos(ang), cy + (raio * valor / 10) * Math.sin(ang)] as const;
   };
   const poligono = (valor: number | ((t: TopicoGrafico) => number)) =>
     topicos.map((t, i) => ponto(i, typeof valor === "function" ? valor(t) : valor).join(",")).join(" ");
   return (
-    <svg viewBox="0 0 340 330" style={{ width: "100%", maxWidth: 420, display: "block", margin: "0 auto" }}
-      role="img" aria-label={"Radar dos tópicos: " + topicos.map((t) => `${t.nome} ${t.escore.toFixed(1)}`).join(", ")}>
-      {[2, 4, 6, 8, 10].map((v) => (
+    <svg viewBox="0 0 440 360" style={{ width: "100%", maxWidth: 520, height: "auto", display: "block", margin: "0 auto" }}
+      role="img" aria-label={"Radar dos tópicos, escala de 0 no centro a 10 na borda: " + topicos.map((t) => `${t.nome} ${t.escore.toFixed(1)}`).join(", ")}>
+      {[2.5, 5, 7.5, 10].map((v) => (
         <polygon key={v} points={poligono(v)} fill="none" stroke="#d9e0e7" strokeWidth="1" />
       ))}
       {topicos.map((t, i) => {
         const [x, y] = ponto(i, 10);
         return <line key={t.nome} x1={cx} y1={cy} x2={x} y2={y} stroke="#d9e0e7" />;
       })}
-      <polygon points={poligono((t) => t.escore)} fill="rgba(15,76,92,.14)" stroke="#0f4c5c" strokeWidth="2" />
+      <polygon points={poligono((t) => t.escore)} fill="rgba(15,76,92,.14)" stroke="#0f4c5c" strokeWidth="2.5" strokeLinejoin="round" />
+      {/* Referências da escala ao longo do eixo superior. */}
+      {[0, 5, 10].map((v) => (
+        <text key={v} x={cx + 7} y={cy - (raio * v) / 10 + 4} fontSize="11" fill="#5b6b7a"
+          stroke="#ffffff" strokeWidth="3" paintOrder="stroke">{v}</text>
+      ))}
       {topicos.map((t, i) => {
         const [x, y] = ponto(i, t.escore);
-        const [lx, ly] = ponto(i, 12.4);
+        const ang = angulo(i);
+        const cos = Math.cos(ang), sen = Math.sin(ang);
+        // Rótulo fora do vértice, ancorado para dentro do viewBox.
+        const lx = cx + (raio + 18) * cos;
+        const ly = cy + (raio + 18) * sen;
+        const ancora = sen > 0.7 || Math.abs(cos) <= 0.3 ? "middle" : cos > 0.3 ? "start" : "end";
+        const linhas = LINHAS_TOPICO[t.nome] ?? [t.nome];
+        // Bloco nome+nota: acima no topo, abaixo na base, centrado nas laterais.
+        const topoBloco = sen < -0.8 ? ly - 34 : sen > 0.7 ? ly + 4 : ly - (linhas.length * 16) / 2;
         const cor = COR_FAIXA[t.nivel];
         return (
           <g key={t.nome}>
-            <circle cx={x} cy={y} r="4.5" fill={cor.forte} stroke="#fff" strokeWidth="1.5" />
-            <text x={lx} y={ly - 6} textAnchor="middle" fontSize="12" fontWeight="600" fill="#1c2733">
-              {t.nome.replace(" de Trabalho", "").replace(" da ", " ").replace(" dos ", " ")}
-            </text>
-            <text x={lx} y={ly + 10} textAnchor="middle" fontSize="12.5" fontWeight="700" fill={cor.forte}>
+            <circle cx={x} cy={y} r="5" fill={cor.forte} stroke="#fff" strokeWidth="1.5" />
+            {linhas.map((linha, k) => (
+              <text key={linha} x={lx} y={topoBloco + k * 16} textAnchor={ancora}
+                fontSize="13.5" fontWeight="600" fill="#1c2733">{linha}</text>
+            ))}
+            <text x={lx} y={topoBloco + linhas.length * 16 + 2} textAnchor={ancora}
+              fontSize="14.5" fontWeight="700" fill={cor.texto}>
               {t.escore.toFixed(1)}
             </text>
           </g>
         );
       })}
-      <text x={cx} y={cy - raio - 26} textAnchor="middle" fontSize="11" fill="#5b6b7a">
-        borda = 10 (melhor) · centro = 0 (pior)
-      </text>
     </svg>
   );
 }

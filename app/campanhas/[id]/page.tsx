@@ -277,10 +277,8 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
             </div>
             <div className="card">
               <h2>Visão geral por tópico</h2>
+              <p className="legenda" style={{ margin: "0 0 4px" }}>0 no centro · 10 na borda</p>
               <RadarTopicos topicos={topicos} />
-              <p className="legenda" style={{ margin: "8px 0 0" }}>
-                Escala de 0 (centro) a 10 (borda) por tópico.
-              </p>
             </div>
           </div>
 
