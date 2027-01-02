@@ -3,7 +3,10 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { garantirBanco, sql } from "@/lib/db";
 import { usuarioDaSessao } from "@/lib/auth";
-import { escoreSaude, desfavoravel, classificar, media, MINIMO_SETOR } from "@/lib/scoring";
+import { acessoACampanha } from "@/lib/acesso";
+import { criteriosDaVersao } from "@/lib/criterios";
+import { registrarEvento } from "@/lib/auditoria";
+import { escoreSaude, desfavoravel, classificar, media } from "@/lib/scoring";
 import { COR_FAIXA } from "@/lib/cores";
 import { gerarIntervencoes, intervencaoParaTexto } from "@/lib/intervencoes";
 import { AnelAdesao, BarrasTopicos, RadarTopicos, DistribuicaoPergunta, MapaCalorSetores, SeloFaixa } from "./graficos";
@@ -15,9 +18,11 @@ export const dynamic = "force-dynamic";
 
 async function salvarIntervencao(form: FormData) {
   "use server";
-  if (!(await usuarioDaSessao())) redirect("/login");
+  const uid = await usuarioDaSessao(); if (!uid) redirect("/login");
   await garantirBanco();
   const campanhaId = String(form.get("campanha_id"));
+  const acesso = await acessoACampanha(uid, campanhaId, "avaliacao");
+  if (!acesso) redirect("/dashboard");
   const bloco = String(form.get("bloco"));
   const texto = String(form.get("texto") || "").trim();
   const q = sql();
@@ -28,18 +33,28 @@ async function salvarIntervencao(form: FormData) {
   } else {
     await q`delete from intervencoes_editadas where campanha_id = ${campanhaId} and bloco = ${bloco}`;
   }
+  await registrarEvento(q, {
+    usuarioId: uid, empresaId: acesso.empresaId,
+    acao: texto ? "editar" : "restaurar", entidade: "intervencao",
+    entidadeId: campanhaId, detalhes: { bloco },
+  });
   redirect(`/campanhas/${campanhaId}#intervencoes`);
 }
 
 export default async function Campanha({ params }: { params: Promise<{ id: string }> }) {
-  if (!(await usuarioDaSessao())) redirect("/login");
+  const uid = await usuarioDaSessao(); if (!uid) redirect("/login");
   await garantirBanco();
   const { id } = await params;
+  const acesso = await acessoACampanha(uid, id, "avaliacao");
+  if (!acesso) notFound();
   const q = sql();
   const [campanha] = await q`
-    select c.id, c.titulo, c.token, c.meta_respondentes, c.inicio, c.fim, c.empresa_id, e.nome as empresa
+    select c.id, c.titulo, c.token, c.meta_respondentes, c.inicio, c.fim, c.empresa_id, c.criterios_versao, e.nome as empresa
     from campanhas c join empresas e on e.id = c.empresa_id where c.id = ${id}`;
   if (!campanha) notFound();
+  // Cálculo com a versão de critérios guardada na campanha.
+  const criterios = criteriosDaVersao(campanha.criterios_versao);
+  const minimoSetor = criterios.minimoSetor;
 
   const itens = await q`
     select r.setor_id, s.nome as setor, b.nome as bloco, b.ordem as bloco_ordem,
@@ -80,7 +95,7 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
     const pg = perguntaMap.get(it.pergunta_id)!;
     pg.total++;
     pg.contagens[it.valor] = (pg.contagens[it.valor] || 0) + 1;
-    if (desfavoravel(it.valor, it.negativo)) pg.desfavoraveis++;
+    if (desfavoravel(it.valor, it.negativo, criterios)) pg.desfavoraveis++;
     const setor = it.setor_id ? setorMap.get(it.setor_id) : undefined;
     if (setor) {
       if (!setor.porTopico.has(it.bloco)) setor.porTopico.set(it.bloco, []);
@@ -92,7 +107,7 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
     .sort((a, b) => a[1].ordem - b[1].ordem)
     .map(([nome, t]) => {
       const escore = media(t.escores) ?? 0;
-      const c = classificar(escore);
+      const c = classificar(escore, criterios);
       return { nome, escore, nivel: c.nivel, rotulo: c.rotulo };
     });
   const perguntas = [...perguntaMap.values()];
@@ -101,7 +116,7 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
   const melhorTopico = topicos.length ? [...topicos].sort((a, b) => b.escore - a.escore)[0] : null;
   const perguntasCriticas = perguntas
     .map((p) => ({ ...p, pct: p.total ? (p.desfavoraveis / p.total) * 100 : 0 }))
-    .filter((p) => p.pct >= 40)
+    .filter((p) => p.pct >= criterios.limiteItemCriticoPct)
     .sort((a, b) => b.pct - a.pct);
   const intervencoes = gerarIntervencoes(topicos.map((t) => ({
     ...t,
@@ -134,6 +149,14 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
 
   return (
     <>
+      {/* Correções de impressão: cartões longos podem quebrar entre páginas;
+          blocos curtos e títulos não ficam órfãos. */}
+      <style>{`@media print {
+        .card { break-inside: auto; }
+        .intervencao, .ponto, .kpi { break-inside: avoid; }
+        h2, h3 { break-after: avoid; }
+        svg { max-width: 100%; height: auto; }
+      }`}</style>
       <p className="trilha">
         <Link href="/dashboard">Empresas</Link> /{" "}
         <Link href={`/empresas/${campanha.empresa_id}`}>{campanha.empresa}</Link> / {campanha.titulo}
@@ -143,8 +166,14 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
           <h1>{campanha.titulo}</h1>
           <p className="contexto">{campanha.empresa} · Resultados da avaliação de riscos psicossociais</p>
         </div>
-        <span className="nao-imprimir">
-          <ExportarPdf nomeArquivo={`relatorio-riscos-psicossociais-${campanha.empresa}-${campanha.titulo}`.toLowerCase().replace(/[^a-z0-9]+/gi, "-")} />
+        <span className="nao-imprimir" style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <ExportarPdf
+            campanhaId={campanha.id}
+            nomeArquivo={`relatorio-riscos-psicossociais-${campanha.empresa}-${campanha.titulo}`.toLowerCase().replace(/[^a-z0-9]+/gi, "-")}
+          />
+          <a href={`/api/campanhas/${campanha.id}/relatorio`} className="btn secundario">
+            Exportar relatório (Word)
+          </a>
         </span>
       </div>
 
@@ -161,6 +190,7 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
             </td></tr>
             <tr><td>Data de emissão</td><td>{new Date().toLocaleDateString("pt-BR")}</td></tr>
             <tr><td>Respostas</td><td>{total}{meta > 0 ? ` de ${meta} esperadas (adesão de ${Math.min(100, Math.round((total / meta) * 100))}%)` : ""}</td></tr>
+            <tr><td>Versão dos critérios</td><td>{criterios.versao}</td></tr>
           </tbody>
         </table>
       </div>
@@ -196,7 +226,7 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
               <div className="rotulo">Nota geral (0–10)</div>
               {escoreGeral !== null && (
                 <p className="detalhe">
-                  <SeloFaixa nivel={classificar(escoreGeral).nivel} rotulo={classificar(escoreGeral).rotulo} />
+                  <SeloFaixa nivel={classificar(escoreGeral, criterios).nivel} rotulo={classificar(escoreGeral, criterios).rotulo} />
                 </p>
               )}
             </div>
@@ -234,7 +264,7 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
               {perguntasCriticas.length === 0 && (
                 <div className="ponto bom">
                   <span className="icone"><IconeConfere /></span>
-                  <span>Nenhum item isolado atingiu 40% de respostas desfavoráveis.</span>
+                  <span>Nenhum item isolado atingiu {criterios.limiteItemCriticoPct}% de respostas desfavoráveis.</span>
                 </div>
               )}
             </div>
@@ -342,12 +372,12 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
           <div className="card">
             <h2>Nota por setor e tópico</h2>
             <p className="legenda">
-              Notas médias por setor. Setores com menos de {MINIMO_SETOR}{" "}
+              Notas médias por setor. Setores com menos de {minimoSetor}{" "}
               respondentes são ocultados para preservar o anonimato.
             </p>
             {setoresGrafico.length === 0
               ? <p className="suave">Ainda não há respostas por setor.</p>
-              : <MapaCalorSetores topicos={topicos.map((t) => t.nome)} setores={setoresGrafico} minimo={MINIMO_SETOR} />}
+              : <MapaCalorSetores topicos={topicos.map((t) => t.nome)} setores={setoresGrafico} minimo={minimoSetor} />}
           </div>
 
           <div className="card">
@@ -369,15 +399,16 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
         <h2>Nota metodológica</h2>
         <p style={{ margin: 0 }}>
           Questionário anônimo com 21 itens em cinco tópicos, escala de
-          frequência de cinco pontos (Nunca = 0, Raramente = 2, Às vezes = 5,
-          Frequentemente = 8, Sempre = 10). A nota de cada tópico é a média
-          dos escores de saúde dos itens (itens negativos invertidos), de 0
-          (pior situação) a 10 (melhor situação), classificada em faixas de
-          1/5 (muito favorável) a 5/5 (crítica). Cortes por setor são
-          exibidos apenas com {MINIMO_SETOR} ou mais respondentes, para
-          preservar o anonimato. As propostas de intervenção são sugestões
-          parametrizadas, sujeitas à validação do responsável técnico e à
-          inclusão no plano de ação do PGR (NR-1/GRO e NR-17).
+          frequência de cinco pontos ({criterios.escala.map((e) => `${e.rotulo} = ${e.valor}`).join(", ")}).
+          A nota de cada tópico é a média dos escores de saúde dos itens
+          (itens negativos invertidos), de 0 (pior situação) a 10 (melhor
+          situação), classificada em faixas de 1/5 (muito favorável) a 5/5
+          (crítica), conforme a versão de critérios {criterios.versao}.
+          Cortes por setor são exibidos apenas com {minimoSetor} ou mais
+          respondentes, para preservar o anonimato. As propostas de
+          intervenção são sugestões parametrizadas, sujeitas à validação do
+          responsável técnico e à inclusão no plano de ação do PGR
+          (NR-1/GRO e NR-17).
         </p>
         <div className="assinatura">
           <div><div className="linha">Responsável técnico (nome e registro)</div></div>

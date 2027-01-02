@@ -2,6 +2,8 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { garantirBanco, sql } from "@/lib/db";
 import { usuarioDaSessao, encerrarSessao, hashSenha, verificarSenha } from "@/lib/auth";
+import { PLANOS, planoValido, perfilAoCriarEmpresa } from "@/lib/permissoes";
+import { registrarEvento } from "@/lib/auditoria";
 
 export const dynamic = "force-dynamic";
 
@@ -11,9 +13,19 @@ async function novaEmpresa(form: FormData) {
   await garantirBanco();
   const nome = String(form.get("nome") || "").trim();
   const cnpj = String(form.get("cnpj") || "").trim() || null;
+  const planoBruto = String(form.get("plano") || "avaliacao");
+  const plano = planoValido(planoBruto) ? planoBruto : "avaliacao";
   if (!nome) redirect("/dashboard");
   const q = sql();
-  const [e] = await q`insert into empresas (nome, cnpj, criado_por) values (${nome}, ${cnpj}, ${uid}) returning id`;
+  const [u] = await q`select papel from usuarios where id = ${uid}`;
+  const [e] = await q`insert into empresas (nome, cnpj, criado_por, plano) values (${nome}, ${cnpj}, ${uid}, ${plano}) returning id`;
+  await q`insert into usuario_empresas (usuario_id, empresa_id, perfil)
+    values (${uid}, ${e.id}, ${perfilAoCriarEmpresa(u?.papel ?? "")})
+    on conflict do nothing`;
+  await registrarEvento(q, {
+    usuarioId: uid, empresaId: e.id, acao: "criar", entidade: "empresa",
+    entidadeId: e.id, detalhes: { nome, plano },
+  });
   redirect(`/empresas/${e.id}`);
 }
 
@@ -37,12 +49,24 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   await garantirBanco();
   const { senha } = await searchParams;
   const q = sql();
-  const empresas = await q`
-    select e.id, e.nome, e.cnpj,
-      (select count(*)::int from setores s where s.empresa_id = e.id) as setores,
-      (select count(*)::int from campanhas c where c.empresa_id = e.id) as campanhas,
-      (select count(*)::int from respostas r join campanhas c on c.id = r.campanha_id where c.empresa_id = e.id) as respostas
-    from empresas e order by e.criado_em desc`;
+  const [usuario] = await q`select papel from usuarios where id = ${uid}`;
+  const ehAdmin = usuario?.papel === "admin";
+  // Isolamento: admin vê todas; os demais, apenas empresas com vínculo.
+  const empresas = ehAdmin
+    ? await q`
+      select e.id, e.nome, e.cnpj, e.plano, e.demonstracao,
+        (select count(*)::int from setores s where s.empresa_id = e.id) as setores,
+        (select count(*)::int from campanhas c where c.empresa_id = e.id) as campanhas,
+        (select count(*)::int from respostas r join campanhas c on c.id = r.campanha_id where c.empresa_id = e.id) as respostas
+      from empresas e order by e.criado_em desc`
+    : await q`
+      select e.id, e.nome, e.cnpj, e.plano, e.demonstracao,
+        (select count(*)::int from setores s where s.empresa_id = e.id) as setores,
+        (select count(*)::int from campanhas c where c.empresa_id = e.id) as campanhas,
+        (select count(*)::int from respostas r join campanhas c on c.id = r.campanha_id where c.empresa_id = e.id) as respostas
+      from empresas e
+      join usuario_empresas ue on ue.empresa_id = e.id and ue.usuario_id = ${uid}
+      order by e.criado_em desc`;
   return (
     <>
       <div className="cabecalho-pagina" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12 }}>
@@ -62,6 +86,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
               <Link key={e.id} href={`/empresas/${e.id}`} className="card empresa-card">
                 <h2 style={{ marginBottom: 2 }}>{e.nome}</h2>
                 {e.cnpj && <p className="suave" style={{ margin: 0 }}>CNPJ {e.cnpj}</p>}
+                <p className="suave" style={{ margin: 0 }}>
+                  Plano: {planoValido(e.plano) ? PLANOS[e.plano as keyof typeof PLANOS].nome : e.plano}
+                </p>
                 <p className="metricas">
                   {e.setores} setor(es) · {e.campanhas} campanha(s) · <strong>{e.respostas}</strong> resposta(s) recebida(s)
                 </p>
@@ -76,6 +103,13 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <form action={novaEmpresa}>
             <label>Nome da empresa<input name="nome" required placeholder="Ex.: Transportes Exemplo LTDA" /></label>
             <label>CNPJ (opcional)<input name="cnpj" placeholder="00.000.000/0001-00" /></label>
+            <label>Plano
+              <select name="plano" defaultValue="avaliacao">
+                <option value="avaliacao">Avaliação</option>
+                <option value="completo">Completo (avaliação + GRO-P)</option>
+                <option value="consultor">Consultor (multi-empresa)</option>
+              </select>
+            </label>
             <button type="submit">Cadastrar empresa</button>
           </form>
         </div>

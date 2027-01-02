@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { garantirBanco, sql } from "@/lib/db";
 import { verificarSenha, criarSessao, usuarioDaSessao } from "@/lib/auth";
+import { registrarEvento } from "@/lib/auditoria";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +14,9 @@ async function entrar(form: FormData) {
   const [u] = await q`select id, senha_hash from usuarios where lower(email) = ${email}`;
   if (!u || !verificarSenha(senha, u.senha_hash)) redirect("/login?erro=1");
   await criarSessao(u.id);
+  await registrarEvento(q, {
+    usuarioId: u.id, acao: "login", entidade: "usuario", entidadeId: u.id,
+  });
   redirect("/dashboard");
 }
 

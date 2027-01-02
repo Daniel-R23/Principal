@@ -1,32 +1,35 @@
 // Regra de pontuação — PROPOSTA a validar com Montenegro.
-// Escala: Nunca=0, Raramente=2, Às vezes=5, Frequentemente=8, Sempre=10.
-// Escore de saúde do item: positivo = valor; negativo = 10 - valor (10 = mais saudável).
-export const ESCALA = [
-  { rotulo: "Nunca", valor: 0 },
-  { rotulo: "Raramente", valor: 2 },
-  { rotulo: "Às vezes", valor: 5 },
-  { rotulo: "Frequentemente", valor: 8 },
-  { rotulo: "Sempre", valor: 10 },
-] as const;
+// Os valores (escala, faixas, limites) vivem em lib/criterios.ts,
+// versionados; a campanha calcula com a versão guardada nela.
+import { criteriosDaVersao, type Criterios } from "./criterios.ts";
+
+export const ESCALA = criteriosDaVersao(null).escala;
 
 export function escoreSaude(valor: number, negativo: boolean): number {
   return negativo ? 10 - valor : valor;
 }
 
-// Resposta desfavorável: escore de saúde <= 2
-// (Nunca/Raramente em item positivo; Frequentemente/Sempre em item negativo).
-export function desfavoravel(valor: number, negativo: boolean): boolean {
-  return escoreSaude(valor, negativo) <= 2;
+// Resposta desfavorável: escore de saúde <= limite da versão de critérios
+// (v1: <= 2 — Nunca/Raramente em item positivo; Frequentemente/Sempre em
+// item negativo).
+export function desfavoravel(
+  valor: number,
+  negativo: boolean,
+  criterios: Criterios = criteriosDaVersao(null),
+): boolean {
+  return escoreSaude(valor, negativo) <= criterios.desfavoravelMaximo;
 }
 
 export type Classificacao = { nivel: number; rotulo: string };
 
-export function classificar(escore: number): Classificacao {
-  if (escore >= 8) return { nivel: 1, rotulo: "Muito Favorável" };
-  if (escore >= 6) return { nivel: 2, rotulo: "Satisfatória" };
-  if (escore >= 4) return { nivel: 3, rotulo: "Atenção Moderada" };
-  if (escore >= 2) return { nivel: 4, rotulo: "Atenção Alta" };
-  return { nivel: 5, rotulo: "Crítica" };
+export function classificar(
+  escore: number,
+  criterios: Criterios = criteriosDaVersao(null),
+): Classificacao {
+  for (const corte of criterios.cortesFaixa) {
+    if (escore >= corte.minimo) return { nivel: corte.nivel, rotulo: corte.rotulo };
+  }
+  return { nivel: 5, rotulo: criterios.rotuloNivel5 };
 }
 
 export function media(valores: number[]): number | null {
@@ -34,4 +37,4 @@ export function media(valores: number[]): number | null {
   return valores.reduce((a, b) => a + b, 0) / valores.length;
 }
 
-export const MINIMO_SETOR = 5;
+export const MINIMO_SETOR = criteriosDaVersao(null).minimoSetor;

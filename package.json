@@ -1,23 +1,23 @@
 {
-  "name": "riscos-psicossociais",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "test": "node --test tests/scoring.test.mjs tests/intervencoes.test.mjs"
-  },
-  "dependencies": {
-    "@neondatabase/serverless": "^1.0.1",
-    "next": "^15.3.4",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.15.0",
-    "@types/react": "^19.1.0",
-    "@types/react-dom": "^19.1.0",
-    "typescript": "^5.8.3"
-  }
+    "dependencies": {
+        "@neondatabase/serverless": "^1.0.1",
+        "next": "^15.3.4",
+        "react": "^19.1.0",
+        "react-dom": "^19.1.0"
+    },
+    "devDependencies": {
+        "@types/node": "^22.15.0",
+        "@types/react": "^19.1.0",
+        "@types/react-dom": "^19.1.0",
+        "typescript": "^5.8.3"
+    },
+    "name": "riscos-psicossociais",
+    "private": true,
+    "scripts": {
+        "build": "next build",
+        "dev": "next dev",
+        "start": "next start",
+        "test": "node --test tests/scoring.test.mjs tests/intervencoes.test.mjs tests/permissoes.test.mjs tests/criterios.test.mjs tests/docx.test.mjs"
+    },
+    "version": "0.1.0"
 }
