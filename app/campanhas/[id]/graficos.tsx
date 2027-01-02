@@ -1,7 +1,7 @@
 // Gráficos do dashboard em SVG/divs próprios (sem biblioteca, sem serviço
-// pago). Cada gráfico tem legenda em linguagem simples, valores visíveis e
-// nunca depende só da cor: número + rótulo acompanham sempre.
-import { COR_FAIXA, corDaResposta, ICONE_TOPICO } from "@/lib/cores";
+// pago). Paleta contida e rotulagem direta: valores e faixas sempre
+// visíveis, cor nunca como única informação. Sem emojis.
+import { COR_FAIXA, corDaResposta } from "@/lib/cores";
 import { ESCALA, classificar } from "@/lib/scoring";
 
 export function SeloFaixa({ nivel, rotulo }: { nivel: number; rotulo: string }) {
@@ -13,33 +13,33 @@ export function SeloFaixa({ nivel, rotulo }: { nivel: number; rotulo: string }) 
   );
 }
 
-// Adesão: anel com % no meio + respostas/meta.
+// Adesão: anel com percentual e respostas/meta.
 export function AnelAdesao({ respostas, meta }: { respostas: number; meta: number }) {
   const pct = meta > 0 ? Math.min(100, Math.round((respostas / meta) * 100)) : null;
   const r = 52, circ = 2 * Math.PI * r;
-  const cor = pct === null ? "#155e9c" : pct >= 70 ? "#16a34a" : pct >= 40 ? "#ca8a04" : "#dc2626";
+  const cor = pct === null ? "#0f4c5c" : pct >= 70 ? "#1e7a46" : pct >= 40 ? "#b98a00" : "#b3261e";
   return (
     <div style={{ textAlign: "center" }}>
-      <svg width="140" height="140" viewBox="0 0 140 140" role="img"
+      <svg width="132" height="132" viewBox="0 0 140 140" role="img"
         aria-label={pct === null ? `${respostas} respostas` : `Adesão de ${pct}%, ${respostas} de ${meta} respostas`}>
-        <circle cx="70" cy="70" r={r} fill="none" stroke="#e3edf5" strokeWidth="16" />
+        <circle cx="70" cy="70" r={r} fill="none" stroke="#e7edf2" strokeWidth="13" />
         {pct !== null && (
-          <circle cx="70" cy="70" r={r} fill="none" stroke={cor} strokeWidth="16"
-            strokeLinecap="round" strokeDasharray={circ}
+          <circle cx="70" cy="70" r={r} fill="none" stroke={cor} strokeWidth="13"
+            strokeDasharray={circ}
             strokeDashoffset={circ - (circ * pct) / 100}
             transform="rotate(-90 70 70)" />
         )}
-        <text x="70" y="68" textAnchor="middle" fontSize="30" fontWeight="900" fill="#16232e">
+        <text x="70" y="68" textAnchor="middle" fontSize="29" fontWeight="700" fill="#1c2733">
           {pct === null ? respostas : `${pct}%`}
         </text>
-        <text x="70" y="92" textAnchor="middle" fontSize="13" fill="#54687a">
+        <text x="70" y="92" textAnchor="middle" fontSize="13" fill="#5b6b7a">
           {meta > 0 ? `${respostas} de ${meta}` : "respostas"}
         </text>
       </svg>
-      <p className="suave" style={{ margin: 0 }}>
+      <p className="detalhe" style={{ margin: 0 }}>
         {meta > 0
-          ? pct! >= 70 ? "Boa participação ✅" : pct! >= 40 ? "Participação média — vale reforçar o convite" : "Pouca participação — reforce a divulgação"
-          : "Sem meta definida para esta campanha"}
+          ? pct! >= 70 ? "Participação adequada." : pct! >= 40 ? "Participação parcial; recomenda-se reforçar o convite." : "Participação baixa; recomenda-se reforçar a divulgação."
+          : "Sem meta definida para esta campanha."}
       </p>
     </div>
   );
@@ -55,15 +55,17 @@ export function BarrasTopicos({ topicos }: { topicos: TopicoGrafico[] }) {
         const cor = COR_FAIXA[t.nivel];
         return (
           <div key={t.nome}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-              <strong style={{ fontSize: "1.1rem" }}>{ICONE_TOPICO[t.nome] || "📌"} {t.nome}</strong>
-              <span><strong style={{ fontSize: "1.3rem" }}>{t.escore.toFixed(1)}</strong> <SeloFaixa nivel={t.nivel} rotulo={t.rotulo} /></span>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 6 }}>
+              <strong>{t.nome}</strong>
+              <span><strong style={{ fontSize: "1.2rem" }}>{t.escore.toFixed(1)}</strong>{" "}
+                <SeloFaixa nivel={t.nivel} rotulo={t.rotulo} /></span>
             </div>
-            <div className="barra-fundo" role="img" aria-label={`${t.nome}: nota ${t.escore.toFixed(1)} de 10, ${t.nivel} de 5, ${t.rotulo}`}>
+            <div className="barra-fundo" role="img"
+              aria-label={`${t.nome}: nota ${t.escore.toFixed(1)} de 10, classificação ${t.nivel} de 5, ${t.rotulo}`}>
               <div className="barra-preenchida" style={{ width: `${t.escore * 10}%`, background: cor.forte }} />
             </div>
             <div style={{ display: "flex", justifyContent: "space-between" }} className="suave">
-              <small>0 = pior</small><small>10 = melhor</small>
+              <small>0 — pior situação</small><small>10 — melhor situação</small>
             </div>
           </div>
         );
@@ -72,7 +74,7 @@ export function BarrasTopicos({ topicos }: { topicos: TopicoGrafico[] }) {
   );
 }
 
-// Visão geral: radar dos tópicos (como no protótipo), escala 0–10.
+// Visão geral: radar dos tópicos, escala 0–10.
 export function RadarTopicos({ topicos }: { topicos: TopicoGrafico[] }) {
   const cx = 170, cy = 160, raio = 105;
   const ponto = (i: number, valor: number) => {
@@ -85,36 +87,38 @@ export function RadarTopicos({ topicos }: { topicos: TopicoGrafico[] }) {
     <svg viewBox="0 0 340 330" style={{ width: "100%", maxWidth: 420, display: "block", margin: "0 auto" }}
       role="img" aria-label={"Radar dos tópicos: " + topicos.map((t) => `${t.nome} ${t.escore.toFixed(1)}`).join(", ")}>
       {[2, 4, 6, 8, 10].map((v) => (
-        <polygon key={v} points={poligono(v)} fill="none" stroke="#d5e0e8" strokeWidth="1" />
+        <polygon key={v} points={poligono(v)} fill="none" stroke="#d9e0e7" strokeWidth="1" />
       ))}
       {topicos.map((t, i) => {
         const [x, y] = ponto(i, 10);
-        return <line key={t.nome} x1={cx} y1={cy} x2={x} y2={y} stroke="#d5e0e8" />;
+        return <line key={t.nome} x1={cx} y1={cy} x2={x} y2={y} stroke="#d9e0e7" />;
       })}
-      <polygon points={poligono((t) => t.escore)} fill="rgba(21,94,156,.25)" stroke="#155e9c" strokeWidth="3" />
+      <polygon points={poligono((t) => t.escore)} fill="rgba(15,76,92,.14)" stroke="#0f4c5c" strokeWidth="2" />
       {topicos.map((t, i) => {
         const [x, y] = ponto(i, t.escore);
         const [lx, ly] = ponto(i, 12.4);
         const cor = COR_FAIXA[t.nivel];
         return (
           <g key={t.nome}>
-            <circle cx={x} cy={y} r="6" fill={cor.forte} stroke="#fff" strokeWidth="2" />
-            <text x={lx} y={ly - 6} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#16232e">
+            <circle cx={x} cy={y} r="4.5" fill={cor.forte} stroke="#fff" strokeWidth="1.5" />
+            <text x={lx} y={ly - 6} textAnchor="middle" fontSize="12" fontWeight="600" fill="#1c2733">
               {t.nome.replace(" de Trabalho", "").replace(" da ", " ").replace(" dos ", " ")}
             </text>
-            <text x={lx} y={ly + 10} textAnchor="middle" fontSize="13" fontWeight="900" fill={cor.forte}>
+            <text x={lx} y={ly + 10} textAnchor="middle" fontSize="12.5" fontWeight="700" fill={cor.forte}>
               {t.escore.toFixed(1)}
             </text>
           </g>
         );
       })}
-      <text x={cx} y={cy - raio - 26} textAnchor="middle" fontSize="11" fill="#54687a">borda = 10 (melhor) · centro = 0 (pior)</text>
+      <text x={cx} y={cy - raio - 26} textAnchor="middle" fontSize="11" fill="#5b6b7a">
+        borda = 10 (melhor) · centro = 0 (pior)
+      </text>
     </svg>
   );
 }
 
-// Por pergunta: barra empilhada 100% com a distribuição das 5 respostas,
-// nas cores da coleta (verde = saudável … vermelho = ruim).
+// Por pergunta: barra empilhada 100% com a distribuição das cinco
+// respostas, nas cores da coleta em tons contidos.
 export function DistribuicaoPergunta({ contagens, negativo, total }:
   { contagens: Record<number, number>; negativo: boolean; total: number }) {
   if (total === 0) return null;
@@ -128,7 +132,7 @@ export function DistribuicaoPergunta({ contagens, negativo, total }:
           const pct = (n / total) * 100;
           const cor = corDaResposta(o.valor, negativo);
           return (
-            <div key={o.valor} style={{ width: `${pct}%`, background: cor.fundo, color: cor.texto }}
+            <div key={o.valor} style={{ width: `${pct}%`, background: cor.forte, color: cor.textoForte }}
               title={`${o.rotulo}: ${n} (${Math.round(pct)}%)`}>
               {pct >= 9 ? `${Math.round(pct)}%` : ""}
             </div>
@@ -141,7 +145,7 @@ export function DistribuicaoPergunta({ contagens, negativo, total }:
           const cor = corDaResposta(o.valor, negativo);
           return (
             <small key={o.valor}>
-              <span aria-hidden style={{ display: "inline-block", width: 12, height: 12, borderRadius: 3, background: cor.fundo, verticalAlign: -1, marginRight: 4 }} />
+              <span className="amostra-cor" aria-hidden style={{ background: cor.forte }} />
               {o.rotulo}: <strong>{n}</strong> ({Math.round((n / total) * 100)}%)
             </small>
           );
@@ -151,7 +155,7 @@ export function DistribuicaoPergunta({ contagens, negativo, total }:
   );
 }
 
-// Corte por setor: mapa de calor tópico × setor (cor da faixa + nota).
+// Corte por setor: mapa de calor tópico x setor (cor da faixa + nota).
 // Setor abaixo do mínimo aparece oculto, com explicação.
 export function MapaCalorSetores({ topicos, setores, minimo }:
   {
@@ -165,7 +169,7 @@ export function MapaCalorSetores({ topicos, setores, minimo }:
         <thead>
           <tr>
             <th>Setor</th>
-            {topicos.map((t) => <th key={t} style={{ textAlign: "center" }}>{ICONE_TOPICO[t] || ""}<br />{t}</th>)}
+            {topicos.map((t) => <th key={t} style={{ textAlign: "center" }}>{t}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -174,7 +178,7 @@ export function MapaCalorSetores({ topicos, setores, minimo }:
               <td><strong>{s.nome}</strong><br /><small>{s.respondentes} respondente(s)</small></td>
               {s.respondentes < minimo
                 ? topicos.map((t) => (
-                    <td key={t} className="celula oculto">🔒 oculto<br /><small>mín. {minimo}</small></td>
+                    <td key={t} className="celula oculto">Oculto<br /><small>mínimo de {minimo}</small></td>
                   ))
                 : topicos.map((t) => {
                     const escore = s.escores[t];
