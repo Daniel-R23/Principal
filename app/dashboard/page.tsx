@@ -48,14 +48,14 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <div className="cabecalho-pagina" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12 }}>
         <div>
           <h1>Empresas</h1>
-          <p className="contexto">Empresas atendidas, campanhas de avaliação e resultados.</p>
+          <p className="contexto">Campanhas de avaliação e resultados por empresa.</p>
         </div>
         <form action={sair}><button className="secundario">Sair</button></form>
       </div>
       {senha === "ok" && <p className="ok">Senha alterada com sucesso.</p>}
       {senha === "erro" && <p className="erro">Não foi possível trocar a senha: confira a senha atual e use ao menos 8 caracteres na nova.</p>}
       {empresas.length === 0
-        ? <div className="card vazio"><h2>Nenhuma empresa cadastrada</h2><p className="suave">Cadastre a primeira empresa no formulário abaixo para criar setores e campanhas de avaliação.</p></div>
+        ? <div className="card vazio"><h2>Nenhuma empresa cadastrada</h2><p className="suave">Cadastre uma empresa para criar setores e campanhas.</p></div>
         : (
           <div className="grade duas">
             {empresas.map((e: any) => (

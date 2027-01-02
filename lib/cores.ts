@@ -6,7 +6,7 @@
 //
 // Apresentação profissional: tons contidos, aplicados como faixa
 // lateral, fundo suave e indicador — nunca botão inteiro saturado, e
-// nunca como única informação: rótulo, texto de apoio e barras de
+// nunca como única informação: rótulo e barras de
 // frequência acompanham sempre (ver docs/design-referencias.md).
 
 export type CorEscala = {
@@ -34,13 +34,9 @@ export function corDaResposta(valor: number, negativo: boolean): CorEscala {
   return POR_SAUDE[saude] ?? POR_SAUDE[5];
 }
 
-// Apoio em linguagem simples + nível das barras de frequência (1 a 5).
-export const APOIO_ESCALA: Record<number, { nivel: number; apoio: string }> = {
-  0: { nivel: 1, apoio: "não acontece" },
-  2: { nivel: 2, apoio: "acontece pouco" },
-  5: { nivel: 3, apoio: "acontece às vezes" },
-  8: { nivel: 4, apoio: "acontece muito" },
-  10: { nivel: 5, apoio: "acontece sempre" },
+// Nível das barras de frequência (1 a 5), indicador visual discreto.
+export const NIVEL_FREQUENCIA: Record<number, number> = {
+  0: 1, 2: 2, 5: 3, 8: 4, 10: 5,
 };
 
 // Cores das faixas de classificação x/5 (dashboard): escala divergente

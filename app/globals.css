@@ -108,16 +108,12 @@ details > summary { font-weight: 600; cursor: pointer; padding: 8px 0; color: va
    faixa lateral e fundo suave — nunca como única informação. */
 .formulario { max-width: 640px; margin: 8px auto 0; }
 .formulario .card { padding: 26px 24px; }
-.formulario h1 { font-size: 1.5rem; }
+.formulario h1 { font-size: 1.35rem; }
 .contexto-formulario {
   color: var(--suave); font-size: .95rem; margin-bottom: 16px;
   padding-bottom: 12px; border-bottom: 1px solid var(--borda);
 }
 .contexto-formulario strong { color: var(--texto); }
-.explicacao { display: grid; gap: 16px; margin: 20px 0 24px; }
-.explicacao > div { display: flex; gap: 14px; align-items: flex-start; font-size: 1.05rem; }
-.explicacao .icone { flex: 0 0 auto; color: var(--institucional); margin-top: 2px; }
-.explicacao p { margin: 0; }
 .progresso { margin: 14px 0 18px; }
 .progresso .trilho { height: 6px; background: #e2e8ee; border-radius: 3px; overflow: hidden; }
 .progresso .preenchido { height: 100%; background: var(--institucional); border-radius: 3px; }
@@ -129,17 +125,16 @@ details > summary { font-weight: 600; cursor: pointer; padding: 8px 0; color: va
   font-size: .85rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
   color: var(--institucional);
 }
-.pergunta { font-size: 1.45rem; font-weight: 700; line-height: 1.35; margin: 10px 0 22px; }
+.pergunta { font-size: 1.25rem; font-weight: 600; line-height: 1.4; margin: 10px 0 20px; }
 .opcoes-resposta { display: grid; gap: 10px; }
 .opcao-resposta {
-  width: 100%; min-height: 72px; border-radius: 8px;
-  border: 1px solid var(--borda-forte); border-left: 8px solid var(--borda-forte);
+  width: 100%; min-height: 58px; border-radius: 8px;
+  border: 1px solid var(--borda-forte); border-left: 5px solid var(--borda-forte);
   background: #fff; color: var(--texto);
   display: flex; align-items: center; gap: 16px; padding: 14px 18px;
-  font-size: 1.22rem; font-weight: 700; text-align: left; cursor: pointer;
+  font-size: 1.08rem; font-weight: 600; text-align: left; cursor: pointer;
 }
 .opcao-resposta:hover { border-color: var(--institucional); }
-.opcao-resposta .apoio { display: block; font-size: .95rem; font-weight: 500; color: var(--suave); }
 .opcao-resposta.selecionada { outline: 2px solid var(--texto); outline-offset: 1px; }
 .opcao-resposta .confere { margin-left: auto; color: var(--texto); flex: 0 0 auto; }
 .barras-frequencia { display: inline-flex; align-items: flex-end; gap: 3px; height: 26px; flex: 0 0 auto; }
@@ -147,8 +142,8 @@ details > summary { font-weight: 600; cursor: pointer; padding: 8px 0; color: va
 .barras-frequencia span.acesa { background: currentColor; }
 .setores { display: grid; gap: 10px; margin: 16px 0; }
 .setor-btn {
-  width: 100%; min-height: 64px; background: #fff; color: var(--texto);
-  border: 1px solid var(--borda-forte); border-radius: 8px; font-size: 1.18rem;
+  width: 100%; min-height: 56px; background: #fff; color: var(--texto);
+  border: 1px solid var(--borda-forte); border-radius: 8px; font-size: 1.05rem;
   font-weight: 600; justify-content: space-between; padding: 14px 18px;
 }
 .setor-btn:hover { background: var(--institucional-claro); border-color: var(--institucional); color: var(--texto); }

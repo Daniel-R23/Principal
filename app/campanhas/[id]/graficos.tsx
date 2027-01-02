@@ -38,8 +38,8 @@ export function AnelAdesao({ respostas, meta }: { respostas: number; meta: numbe
       </svg>
       <p className="detalhe" style={{ margin: 0 }}>
         {meta > 0
-          ? pct! >= 70 ? "Participação adequada." : pct! >= 40 ? "Participação parcial; recomenda-se reforçar o convite." : "Participação baixa; recomenda-se reforçar a divulgação."
-          : "Sem meta definida para esta campanha."}
+          ? pct! >= 70 ? "Adesão adequada." : pct! >= 40 ? "Adesão parcial." : "Adesão baixa."
+          : "Meta não definida."}
       </p>
     </div>
   );

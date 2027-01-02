@@ -65,8 +65,8 @@ export default async function Empresa({ params }: { params: Promise<{ id: string
 
       <div className="card">
         <h2>Campanhas de avaliação</h2>
-        <p className="legenda">Cada campanha gera um link público para os colaboradores responderem pelo celular, sem login e de forma anônima.</p>
-        {campanhas.length === 0 ? <p className="suave">Nenhuma campanha criada. Crie a primeira no formulário abaixo.</p> : (
+        <p className="legenda">Link público de resposta, sem login, com anonimato dos respondentes.</p>
+        {campanhas.length === 0 ? <p className="suave">Nenhuma campanha criada.</p> : (
           <div style={{ display: "grid", gap: 16 }}>
             {campanhas.map((c: any) => {
               const pct = c.meta_respondentes > 0 ? Math.min(100, Math.round((c.respostas / c.meta_respondentes) * 100)) : null;
@@ -98,7 +98,7 @@ export default async function Empresa({ params }: { params: Promise<{ id: string
       <div className="grade duas">
         <div className="card">
           <h2>Setores</h2>
-          <p className="legenda">O colaborador seleciona o setor ao responder. Cadastre os setores antes de divulgar o link da campanha.</p>
+          <p className="legenda">Setores disponíveis para seleção no questionário.</p>
           {setores.length === 0
             ? <p className="suave">Nenhum setor cadastrado.</p>
             : (

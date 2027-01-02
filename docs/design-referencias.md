@@ -50,21 +50,24 @@ copiado; apenas os princípios abaixo foram adotados.
 
 ### Questionário do colaborador (facilidade sem infantilizar)
 
-O público pode ter pouco estudo; a referência é o formulário oficial bem
-feito (gov.br, GOV.UK, NHS), não um aplicativo infantil:
+O público pode ter pouco estudo, mas são pessoas adultas e capazes:
+facilitar sem escancarar, sem texto didático explicando o óbvio e sem
+tamanhos exagerados. A referência é o formulário oficial bem feito
+(gov.br, GOV.UK, NHS), não um aplicativo infantil. Premissas de Daniel:
+simples, profissional e fácil de usar; tom geral sério e objetivo, de
+ferramenta de mercado, com cada informação aparecendo uma única vez:
 
 - Uma pergunta por tela, coluna única, fonte grande (pergunta em
   destaque, opções legíveis) e alvos de toque amplos (mínimo de 72 px).
-- Linguagem simples e direta no consentimento: sigilo, anonimato,
-  finalidade, participação voluntária e regra do mínimo de 5
-  respondentes por setor, explicados antes de começar.
+- Consentimento curto e adulto: finalidade, voluntariedade e anonimato
+  ditos uma única vez, com sobriedade.
 - Cor por polaridade mantida conforme definido por Daniel a partir do
   protótipo dele: verde sempre indica a situação mais saudável e
   vermelho a menos saudável. A aplicação é contida — faixa lateral,
   fundo suave e barras de frequência — em vez de botão inteiro saturado.
 - Cor nunca é a única informação: cada opção traz o rótulo da escala
-  (Nunca a Sempre), um apoio curto ("não acontece" a "acontece sempre")
-  e barras de frequência proporcionais.
+  (Nunca a Sempre) e barras de frequência proporcionais, como indicador
+  discreto. Sem textos de apoio explicando cada alternativa.
 - Progresso discreto e explícito ("Pergunta X de 21", tópico atual,
   setor selecionado), voltar para corrigir e revisão das respostas
   agrupada por tópico antes do envio.

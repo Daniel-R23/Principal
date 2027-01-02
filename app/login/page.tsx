@@ -22,11 +22,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   return (
     <div className="card" style={{ maxWidth: 440, margin: "48px auto 0" }}>
       <h1>Área do gestor</h1>
-      <p className="suave">
-        Acesso do gestor ou consultor responsável pela avaliação. Os
-        colaboradores respondem pelo link da campanha, sem login e de forma
-        anônima.
-      </p>
+      <p className="suave">Acesso restrito ao gestor ou consultor responsável.</p>
       {erro && <p className="erro">E-mail ou senha inválidos. Confira os dados e tente novamente.</p>}
       <form action={entrar}>
         <label>E-mail<input name="email" type="email" required autoComplete="username" placeholder="seu@email.com" /></label>

@@ -144,10 +144,7 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
 
       <div className="card">
         <h2>Link do questionário</h2>
-        <p className="legenda">
-          Divulgue aos colaboradores por WhatsApp, QR code ou cartaz. O acesso
-          não exige login e as respostas são anônimas.
-        </p>
+        <p className="legenda">Acesso sem login. Respostas anônimas.</p>
         <p className="link-publico" style={{ margin: "0 0 12px" }}>{link}</p>
         <CopiarLink texto={link} />
       </div>
@@ -156,9 +153,7 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
         <div className="card vazio">
           <h2>Aguardando respostas</h2>
           <p className="suave" style={{ margin: 0 }}>
-            Ainda não há respostas nesta campanha. Após a divulgação do link,
-            os indicadores, gráficos e propostas de intervenção serão
-            apresentados nesta página.
+            Os indicadores serão exibidos após o recebimento das primeiras respostas.
           </p>
         </div>
       ) : (
@@ -198,7 +193,7 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
               {melhorTopico && (
                 <div className="ponto bom">
                   <span className="icone"><IconeConfere /></span>
-                  <span><strong>Ponto forte:</strong> {melhorTopico.nome}, nota {melhorTopico.escore.toFixed(1)} ({melhorTopico.nivel}/5 — {melhorTopico.rotulo}). Recomenda-se manter as práticas atuais.</span>
+                  <span><strong>Ponto forte:</strong> {melhorTopico.nome}, nota {melhorTopico.escore.toFixed(1)} ({melhorTopico.nivel}/5 — {melhorTopico.rotulo}). Manter as práticas atuais.</span>
                 </div>
               )}
               {piorTopico && piorTopico.nome !== melhorTopico?.nome && (
@@ -231,8 +226,7 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
               <h2>Visão geral por tópico</h2>
               <RadarTopicos topicos={topicos} />
               <p className="legenda" style={{ margin: "8px 0 0" }}>
-                Quanto mais próximo da borda, melhor a situação do tópico.
-                Recuos indicam tópicos que demandam atenção.
+                Escala de 0 (centro) a 10 (borda) por tópico.
               </p>
             </div>
           </div>
@@ -240,13 +234,9 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
           <div className="card" id="intervencoes">
             <h2>Propostas de intervenção</h2>
             <p className="aviso">
-              <strong>Propostas sugeridas automaticamente</strong> a partir da
-              classificação de cada tópico, para <strong>validação do
-              responsável técnico</strong>. A NR-1 (GRO) e a NR-17 exigem
-              medidas de prevenção registradas no plano de ação do PGR, com
-              responsáveis, prazos e acompanhamento; não há textos oficiais
-              por faixa de nota. O texto de cada tópico pode ser editado;
-              apagar o texto e salvar restaura a sugestão automática.
+              Sugestões geradas a partir da classificação de cada tópico,
+              sujeitas à validação do responsável técnico antes da inclusão
+              no plano de ação do PGR (NR-1/GRO e NR-17).
             </p>
             <div style={{ display: "grid", gap: 16 }}>
               {intervencoes.map((i) => {
@@ -291,11 +281,8 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
           <div className="card">
             <h2>Distribuição das respostas por item</h2>
             <p className="legenda">
-              Cada barra apresenta a distribuição das respostas ao item, nas
-              cores da coleta: verde indica situação favorável, amarelo a
-              posição intermediária e vermelho situação desfavorável. O
-              percentual de respostas desfavoráveis corresponde aos dois
-              extremos desfavoráveis do item.
+              Distribuição percentual por alternativa. Respostas
+              desfavoráveis: dois extremos desfavoráveis do item.
             </p>
             {topicos.map((t) => (
               <div key={t.nome} style={{ marginTop: 24 }}>
@@ -325,9 +312,8 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
           <div className="card">
             <h2>Nota por setor e tópico</h2>
             <p className="legenda">
-              Mapa de calor das notas médias por setor. Setores com menos de{" "}
-              {MINIMO_SETOR} respondentes são ocultados para preservar o
-              anonimato dos participantes.
+              Notas médias por setor. Setores com menos de {MINIMO_SETOR}{" "}
+              respondentes são ocultados para preservar o anonimato.
             </p>
             {setoresGrafico.length === 0
               ? <p className="suave">Ainda não há respostas por setor.</p>
@@ -350,12 +336,9 @@ export default async function Campanha({ params }: { params: Promise<{ id: strin
       )}
 
       <p className="aviso">
-        A escala de respostas (Nunca = 0, Raramente = 2, Às vezes = 5,
-        Frequentemente = 8, Sempre = 10), as faixas de classificação x/5, a
-        definição de resposta desfavorável e a biblioteca de intervenções são
-        proposta a validar com Montenegro, responsável técnico. O sistema não
-        promete conformidade legal automática: a análise, as medidas do plano
-        de ação e a assinatura são do responsável técnico designado.
+        Escala, faixas de classificação e biblioteca de intervenções em
+        validação com o responsável técnico. A análise, o plano de ação e a
+        assinatura são de responsabilidade do profissional designado.
       </p>
     </>
   );

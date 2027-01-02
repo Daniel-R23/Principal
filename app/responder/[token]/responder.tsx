@@ -1,10 +1,9 @@
 "use client";
 import { useRef, useState } from "react";
 import { ESCALA } from "@/lib/scoring";
-import { corDaResposta, APOIO_ESCALA } from "@/lib/cores";
+import { corDaResposta, NIVEL_FREQUENCIA } from "@/lib/cores";
 import {
-  BarrasFrequencia, IconeCadeado, IconeConfere, IconeInformacao,
-  IconeLista, IconePessoas, IconeSetaDireita, IconeSetaEsquerda, IconeVoluntario,
+  BarrasFrequencia, IconeConfere, IconeSetaDireita, IconeSetaEsquerda,
 } from "@/app/components/icones";
 
 type Pergunta = { id: string; texto: string; bloco: string; negativo: boolean };
@@ -69,40 +68,19 @@ export default function Responder({ token, empresa, titulo, setores, perguntas }
     <div className="formulario">
       <div className="card">
         {contexto}
-        <h1>Avaliação do ambiente de trabalho</h1>
-        <p style={{ fontSize: "1.08rem" }}>
-          Queremos saber como está o seu trabalho no dia a dia. Suas
-          respostas ajudam a empresa a melhorar as condições de trabalho.
+        <h1>Avaliação de riscos psicossociais</h1>
+        <p>
+          Questionário com {perguntas.length} itens sobre as condições de
+          trabalho, referente às últimas semanas. A participação é
+          voluntária.
         </p>
-        <div className="explicacao">
-          <div>
-            <span className="icone"><IconeCadeado /></span>
-            <p><strong>É sigiloso.</strong> Não pedimos seu nome. Ninguém vai saber o que você respondeu.</p>
-          </div>
-          <div>
-            <span className="icone"><IconePessoas /></span>
-            <p>As respostas de todos são <strong>somadas</strong>. O resultado de um setor só aparece quando pelo menos 5 pessoas responderam.</p>
-          </div>
-          <div>
-            <span className="icone"><IconeLista /></span>
-            <p>São <strong>{perguntas.length} perguntas</strong>, uma de cada vez. Toque na resposta que combina com a sua situação.</p>
-          </div>
-          <div>
-            <span className="icone"><IconeInformacao /></span>
-            <p>
-              A cor ajuda a entender: <span className="amostra-cor" style={{ background: "#1e7a46" }} /><strong>verde</strong> é
-              situação boa, <span className="amostra-cor" style={{ background: "#b98a00" }} /><strong>amarelo</strong> é o
-              meio e <span className="amostra-cor" style={{ background: "#b3261e" }} /><strong>vermelho</strong> é
-              situação ruim. As barrinhas mostram quantas vezes aquilo acontece.
-            </p>
-          </div>
-          <div>
-            <span className="icone"><IconeVoluntario /></span>
-            <p>Participar é <strong>voluntário</strong>. Responda pensando nas últimas semanas. Não existe resposta certa ou errada.</p>
-          </div>
-        </div>
+        <p>
+          As respostas são anônimas: não há identificação do respondente e
+          os resultados são apresentados de forma agregada, com corte por
+          setor apenas a partir de 5 respondentes.
+        </p>
         <button className="grande" onClick={() => setEtapa("setor")}>
-          Aceitar e começar <IconeSetaDireita tamanho={20} />
+          Iniciar avaliação <IconeSetaDireita tamanho={20} />
         </button>
       </div>
     </div>
@@ -113,7 +91,7 @@ export default function Responder({ token, empresa, titulo, setores, perguntas }
       <div className="card">
         {contexto}
         <h1>Qual é o seu setor?</h1>
-        <p className="suave" style={{ fontSize: "1.05rem" }}>Toque no nome do setor onde você trabalha.</p>
+        <p className="suave">Selecione o seu setor.</p>
         <div className="setores">
           {setores.map((s) => (
             <button key={s.id} className="setor-btn"
@@ -161,19 +139,14 @@ export default function Responder({ token, empresa, titulo, setores, perguntas }
                   style={{ background: cor.fundo, borderLeftColor: cor.forte, color: cor.texto }}
                   onClick={() => responder(p, o.valor)}>
                   <span style={{ color: cor.forte }}>
-                    <BarrasFrequencia nivel={APOIO_ESCALA[o.valor].nivel} />
+                    <BarrasFrequencia nivel={NIVEL_FREQUENCIA[o.valor]} />
                   </span>
-                  <span>{o.rotulo}<span className="apoio">{APOIO_ESCALA[o.valor].apoio}</span></span>
+                  <span>{o.rotulo}</span>
                   {selecionada && <span className="confere"><IconeConfere tamanho={26} /></span>}
                 </button>
               );
             })}
           </div>
-          <p className="legenda" style={{ marginTop: 16 }}>
-            <span className="amostra-cor" style={{ background: "#1e7a46" }} />verde = situação boa ·{" "}
-            <span className="amostra-cor" style={{ background: "#b98a00" }} />amarelo = meio ·{" "}
-            <span className="amostra-cor" style={{ background: "#b3261e" }} />vermelho = situação ruim
-          </p>
           <div className="acoes-formulario">
             <button className="secundario" onClick={voltar}>
               <IconeSetaEsquerda tamanho={18} /> Voltar
@@ -196,10 +169,7 @@ export default function Responder({ token, empresa, titulo, setores, perguntas }
         <div className="card">
           {contexto}
           <h1>Confira suas respostas</h1>
-          <p style={{ fontSize: "1.05rem" }}>
-            Para mudar uma resposta, toque nela. Quando estiver tudo certo,
-            toque no botão no fim da página.
-          </p>
+          <p className="suave">Selecione um item para alterar a resposta.</p>
           <div style={{ display: "grid", gap: 8 }}>
             {perguntas.map((p, i) => {
               const valor = respostas[p.id];
@@ -224,7 +194,7 @@ export default function Responder({ token, empresa, titulo, setores, perguntas }
           </div>
           <div style={{ marginTop: 24 }}>
             <button className="grande" onClick={() => setEtapa("sugestao")}>
-              Está tudo certo, continuar <IconeSetaDireita tamanho={20} />
+              Continuar <IconeSetaDireita tamanho={20} />
             </button>
           </div>
         </div>
@@ -237,21 +207,18 @@ export default function Responder({ token, empresa, titulo, setores, perguntas }
       <div className="card">
         {contexto}
         <h1>Sugestão (opcional)</h1>
-        <p style={{ fontSize: "1.05rem" }}>
-          O que poderia melhorar no seu trabalho? Escrever é opcional.
-          Não escreva seu nome.
-        </p>
+        <p className="suave">Campo opcional. Não inclua informações que identifiquem você.</p>
         {erro && <p className="erro">{erro}</p>}
         <label htmlFor="sugestao">Sua sugestão</label>
         <textarea id="sugestao" rows={4} value={sugestao}
           onChange={(e) => setSugestao(e.target.value)} maxLength={2000}
-          placeholder="Escreva aqui, se quiser" style={{ fontSize: "1.1rem" }} />
+          placeholder="Descreva sua sugestão" />
         <button className="grande" onClick={enviar} disabled={enviando}>
-          {enviando ? "Enviando..." : "Enviar minhas respostas"}
+          {enviando ? "Enviando..." : "Enviar respostas"}
         </button>
         <div className="acoes-formulario">
           <button className="secundario" onClick={() => setEtapa("revisao")}>
-            <IconeSetaEsquerda tamanho={18} /> Voltar e conferir
+            <IconeSetaEsquerda tamanho={18} /> Voltar
           </button>
         </div>
       </div>
@@ -263,12 +230,10 @@ export default function Responder({ token, empresa, titulo, setores, perguntas }
       <div className="card conclusao">
         <div className="icone-conclusao"><IconeConfere tamanho={44} /></div>
         <h1>Respostas enviadas</h1>
-        <p style={{ fontSize: "1.1rem" }}>
-          Obrigado pela participação. Suas respostas foram enviadas de forma
-          sigilosa e serão somadas às dos demais colaboradores para orientar
-          melhorias nas condições de trabalho.
+        <p>
+          Obrigado pela participação. As respostas foram registradas de
+          forma anônima.
         </p>
-        <p className="suave">Você já pode fechar esta página.</p>
       </div>
     </div>
   );

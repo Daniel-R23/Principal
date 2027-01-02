@@ -24,10 +24,8 @@ export default function Layout({ children }: { children: ReactNode }) {
         </header>
         <main>{children}</main>
         <footer className="rodape">
-          Avaliação de riscos psicossociais no trabalho. As respostas dos
-          colaboradores são anônimas e apresentadas somente de forma agregada.
-          A análise e as medidas do plano de ação são de responsabilidade do
-          profissional técnico designado.
+          Respostas anônimas, apresentadas de forma agregada. Análise e
+          plano de ação sob responsabilidade do profissional técnico designado.
         </footer>
       </body>
     </html>
