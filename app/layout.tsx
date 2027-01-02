@@ -20,7 +20,6 @@ export default function Layout({ children }: { children: ReactNode }) {
             <span className="sub">Saúde e segurança do trabalho</span>
           </span>
           <span className="espaco" />
-          <span className="selo-topo">NR-1 · GRO</span>
         </header>
         <main>{children}</main>
         <footer className="rodape">

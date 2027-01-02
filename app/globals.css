@@ -235,29 +235,91 @@ textarea.intervencao-texto { min-height: 150px; }
 .vazio { text-align: left; padding: 28px 22px; }
 .vazio h2 { margin-bottom: 6px; }
 
+/* Barras por tópico e distribuição: espaçamentos em classe para a
+   impressão poder compactar sem brigar com estilo inline. */
+.barras-topicos { display: grid; gap: 18px; }
+.legenda-escala { display: flex; justify-content: space-between; }
+.topico-distribuicao { margin-top: 24px; }
+.anel-adesao { margin-top: 6px; }
+.intervencoes-lista { display: grid; gap: 16px; }
+.distribuicao-itens { display: grid; gap: 18px; margin-top: 12px; }
+.sugestoes-lista { display: grid; gap: 10px; }
+
 /* --- Relatório impresso / PDF --- */
 .somente-impressao { display: none; }
 @media print {
-  @page { size: A4; margin: 14mm 12mm; }
-  body { background: #fff; font-size: 12.5px; }
+  /* Margem inferior maior reserva espaço para o rodapé de margem
+     (@bottom-left/@bottom-right definidos na página da campanha). */
+  @page { size: A4; margin: 12mm 11mm 15mm; }
+  body { background: #fff; font-size: 11.5px; line-height: 1.42; }
   .topo, .rodape, .trilha, .nao-imprimir, details, button, .btn { display: none !important; }
   main { max-width: none; padding: 0; }
-  .card { border: 1px solid #c9d3dc; break-inside: avoid; margin-bottom: 12px; padding: 14px 16px; }
-  .grade { gap: 12px; margin-bottom: 12px; }
-  h1 { font-size: 1.35rem; }
-  h2 { font-size: 1.05rem; }
+  h1 { font-size: 1.3rem; margin-bottom: 4px; }
+  h2 { font-size: 1.02rem; }
+  h3 { font-size: .95rem; }
+  h2, h3 { break-after: avoid; break-inside: avoid; }
+  p { margin-bottom: 8px; }
+  .legenda { margin-bottom: 10px; font-size: .88rem; }
+  svg { max-width: 100%; height: auto; }
+
+  /* Cartões: curtos não quebram; longos quebram sem borda lateral
+     cortada (filetes soltos no topo da página seguinte). */
+  .card { border: 1px solid #c9d3dc; break-inside: avoid; margin-bottom: 10px; padding: 12px 14px; }
+  .card > h2:first-child { padding-bottom: 7px; margin-bottom: 10px; }
+  .card-longo {
+    break-inside: auto; border: 0; border-top: 2px solid var(--institucional);
+    border-radius: 0; padding: 12px 2px 4px;
+  }
+  .card-sugestoes, .card-metodologica, .card-setores { break-inside: avoid; }
+  .intervencao, .ponto, .kpi, .sugestao-item, .item-distribuicao, .barra-topico {
+    break-inside: avoid;
+  }
+  .intervencao { padding: 11px 13px; }
+  .intervencao ul { margin: 7px 0; }
+  .intervencao li { margin: 4px 0; }
+  .aviso { padding: 9px 12px; margin-bottom: 12px; }
+  .pontos { gap: 7px; }
+  .ponto { padding: 9px 12px; }
+  .topico-distribuicao { margin-top: 11px; break-inside: auto; }
+  .distribuicao-itens { gap: 9px; margin-top: 7px; }
+  .intervencoes-lista { gap: 10px; }
+  .sugestoes-lista { gap: 7px; }
+  .distribuicao { height: 17px; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  td { padding: 7px 8px; }
+
+  /* Indicadores compactos, rótulo sempre no topo do cartão. */
+  .grade { gap: 10px; margin-bottom: 10px; }
+  .grade.kpis { grid-template-columns: repeat(4, 1fr); }
+  .kpi { padding: 10px 12px; }
+  .kpi .rotulo { margin: 0 0 4px; font-size: .78rem; }
+  .kpi .numero { font-size: 1.55rem; }
+  .kpi .detalhe { margin-top: 4px; font-size: .88rem; }
+  .anel-adesao { margin-top: 0; }
+  .anel-adesao svg { width: 66px; height: 66px; }
+  .anel-adesao .detalhe { margin-top: 2px; }
+
+  /* Barras e radar lado a lado, em tamanho que cabe com o título:
+     nada de título órfão no fim da página nem gráfico sozinho. */
+  .grade.duas.graficos-topicos { grid-template-columns: 1.05fr .95fr; align-items: start; }
+  .card-grafico { padding: 10px 12px; }
+  .barras-topicos { gap: 9px; }
+  .barra-fundo { height: 14px; }
+  .radar-topicos { max-width: 258px !important; }
+
   .somente-impressao { display: block; }
   .cabecalho-relatorio {
-    border-bottom: 3px solid var(--institucional); padding-bottom: 12px; margin-bottom: 16px;
+    border-bottom: 3px solid var(--institucional); padding-bottom: 10px; margin-bottom: 12px;
   }
   .cabecalho-relatorio .titulo-sistema {
-    font-size: .82rem; font-weight: 700; letter-spacing: .07em;
+    font-size: .8rem; font-weight: 700; letter-spacing: .07em;
     text-transform: uppercase; color: var(--institucional); margin: 0 0 4px;
   }
-  .cabecalho-relatorio table { width: auto; margin-top: 8px; }
+  .cabecalho-relatorio table { width: auto; margin-top: 6px; }
   .cabecalho-relatorio td { border: 0; padding: 2px 18px 2px 0; }
   .cabecalho-relatorio td:first-child { color: var(--suave); font-weight: 600; }
-  .assinatura { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .assinatura .linha { border-top: 1px solid var(--texto); padding-top: 6px; margin-top: 48px; }
+  .assinatura { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .assinatura .linha { border-top: 1px solid var(--texto); padding-top: 6px; margin-top: 34px; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

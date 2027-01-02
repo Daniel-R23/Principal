@@ -3,6 +3,7 @@
 // visíveis, cor nunca como única informação. Sem emojis.
 import { COR_FAIXA, corDaResposta } from "@/lib/cores";
 import { ESCALA, classificar } from "@/lib/scoring";
+import { nota, plural } from "@/lib/formatacao";
 
 export function SeloFaixa({ nivel, rotulo }: { nivel: number; rotulo: string }) {
   const cor = COR_FAIXA[nivel];
@@ -19,7 +20,7 @@ export function AnelAdesao({ respostas, meta }: { respostas: number; meta: numbe
   const r = 52, circ = 2 * Math.PI * r;
   const cor = pct === null ? "#0f4c5c" : pct >= 70 ? "#1e7a46" : pct >= 40 ? "#b98a00" : "#b3261e";
   return (
-    <div style={{ textAlign: "center" }}>
+    <div className="anel-adesao" style={{ textAlign: "center" }}>
       <svg width="132" height="132" viewBox="0 0 140 140" role="img"
         aria-label={pct === null ? `${respostas} respostas` : `Adesão de ${pct}%, ${respostas} de ${meta} respostas`}>
         <circle cx="70" cy="70" r={r} fill="none" stroke="#e7edf2" strokeWidth="13" />
@@ -48,28 +49,29 @@ export function AnelAdesao({ respostas, meta }: { respostas: number; meta: numbe
 export type TopicoGrafico = { nome: string; escore: number; nivel: number; rotulo: string };
 
 // Escore por tópico: barras horizontais 0–10 na cor da faixa.
+// A legenda da escala aparece uma única vez, abaixo das barras.
 export function BarrasTopicos({ topicos }: { topicos: TopicoGrafico[] }) {
   return (
-    <div style={{ display: "grid", gap: 18 }}>
+    <div className="barras-topicos">
       {topicos.map((t) => {
         const cor = COR_FAIXA[t.nivel];
         return (
-          <div key={t.nome}>
+          <div key={t.nome} className="barra-topico">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8, marginBottom: 6 }}>
               <strong>{t.nome}</strong>
-              <span><strong style={{ fontSize: "1.2rem" }}>{t.escore.toFixed(1)}</strong>{" "}
+              <span><strong style={{ fontSize: "1.2rem" }}>{nota(t.escore)}</strong>{" "}
                 <SeloFaixa nivel={t.nivel} rotulo={t.rotulo} /></span>
             </div>
             <div className="barra-fundo" role="img"
-              aria-label={`${t.nome}: nota ${t.escore.toFixed(1)} de 10, classificação ${t.nivel} de 5, ${t.rotulo}`}>
+              aria-label={`${t.nome}: nota ${nota(t.escore)} de 10, classificação ${t.nivel} de 5, ${t.rotulo}`}>
               <div className="barra-preenchida" style={{ width: `${t.escore * 10}%`, background: cor.forte }} />
-            </div>
-            <div style={{ display: "flex", justifyContent: "space-between" }} className="suave">
-              <small>0 — pior situação</small><small>10 — melhor situação</small>
             </div>
           </div>
         );
       })}
+      <div className="legenda-escala suave">
+        <small>0 — pior situação</small><small>10 — melhor situação</small>
+      </div>
     </div>
   );
 }
@@ -97,8 +99,8 @@ export function RadarTopicos({ topicos }: { topicos: TopicoGrafico[] }) {
   const poligono = (valor: number | ((t: TopicoGrafico) => number)) =>
     topicos.map((t, i) => ponto(i, typeof valor === "function" ? valor(t) : valor).join(",")).join(" ");
   return (
-    <svg viewBox="0 0 440 360" style={{ width: "100%", maxWidth: 520, height: "auto", display: "block", margin: "0 auto" }}
-      role="img" aria-label={"Radar dos tópicos, escala de 0 no centro a 10 na borda: " + topicos.map((t) => `${t.nome} ${t.escore.toFixed(1)}`).join(", ")}>
+    <svg className="radar-topicos" viewBox="0 0 440 360" style={{ width: "100%", maxWidth: 520, height: "auto", display: "block", margin: "0 auto" }}
+      role="img" aria-label={"Radar dos tópicos, escala de 0 no centro a 10 na borda: " + topicos.map((t) => `${t.nome} ${nota(t.escore)}`).join(", ")}>
       {[2.5, 5, 7.5, 10].map((v) => (
         <polygon key={v} points={poligono(v)} fill="none" stroke="#d9e0e7" strokeWidth="1" />
       ))}
@@ -133,7 +135,7 @@ export function RadarTopicos({ topicos }: { topicos: TopicoGrafico[] }) {
             ))}
             <text x={lx} y={topoBloco + linhas.length * 16 + 2} textAnchor={ancora}
               fontSize="14.5" fontWeight="700" fill={cor.texto}>
-              {t.escore.toFixed(1)}
+              {nota(t.escore)}
             </text>
           </g>
         );
@@ -200,7 +202,7 @@ export function MapaCalorSetores({ topicos, setores, minimo }:
         <tbody>
           {setores.map((s) => (
             <tr key={s.nome}>
-              <td><strong>{s.nome}</strong><br /><small>{s.respondentes} respondente(s)</small></td>
+              <td><strong>{s.nome}</strong><br /><small>{plural(s.respondentes, "respondente", "respondentes")}</small></td>
               {s.respondentes < minimo
                 ? topicos.map((t) => (
                     <td key={t} className="celula oculto">Oculto<br /><small>mínimo de {minimo}</small></td>
@@ -213,8 +215,8 @@ export function MapaCalorSetores({ topicos, setores, minimo }:
                     const cor = COR_FAIXA[c.nivel];
                     return (
                       <td key={t} className="celula" style={{ background: cor.fundo, color: cor.texto }}
-                        title={`${s.nome} · ${t}: ${escore.toFixed(1)} (${c.nivel}/5 — ${c.rotulo})`}>
-                        {escore.toFixed(1)}<br /><small>{c.nivel}/5</small>
+                        title={`${s.nome} · ${t}: ${nota(escore)} (${c.nivel}/5 — ${c.rotulo})`}>
+                        {nota(escore)}<br /><small>{c.nivel}/5</small>
                       </td>
                     );
                   })}

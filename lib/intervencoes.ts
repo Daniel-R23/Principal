@@ -5,7 +5,7 @@
 // técnico); nenhum texto abaixo é transcrição oficial. A norma (NR-1,
 // cap. 1.5/GRO; NR-17) padroniza o
 // PROCESSO: identificar perigos, avaliar/classificar riscos, registrar no
-// inventário e definir medidas de prevenção no plano de ação do PGR, com
+// inventário e definir medidas de prevenção no plano de ação da empresa, com
 // cronograma, responsáveis, acompanhamento e aferição de resultados,
 // seguindo a hierarquia: eliminação do fator de risco → proteção coletiva →
 // medidas administrativas/organização do trabalho → proteção individual.
@@ -90,13 +90,13 @@ export const BIBLIOTECA: Record<string, Record<number, AcaoSugerida[]>> = {
       { texto: "Instituir pausas oficiais de 10 min a cada 90 min de trabalho contínuo, computadas como tempo de trabalho.", tipo: "Organização do trabalho" },
       { texto: "Dimensionar a equipe para a demanda real: redistribuir tarefas, contratar reforço ou reduzir o escopo até a carga caber na jornada.", tipo: "Eliminar o fator de risco" },
       { texto: "Criar regra clara de priorização: quem pode pedir o quê, por qual canal, e o que espera quando há conflito de pedidos.", tipo: "Proteção coletiva" },
-      { texto: "Registrar medidas, responsáveis e prazos no plano de ação do PGR e reavaliar o tópico no ciclo seguinte.", tipo: "Acompanhamento" },
+      { texto: "Registrar medidas, responsáveis e prazos no plano de ação da empresa e reavaliar o tópico no ciclo seguinte.", tipo: "Acompanhamento" },
     ],
     5: [
       { texto: "Intervenção imediata na organização do trabalho: suspender ou reduzir metas/prazos incompatíveis com a equipe disponível até nova avaliação.", tipo: "Eliminar o fator de risco" },
       { texto: "Revisar metas diárias junto aos gestores de área, incluindo margem para imprevistos; instituir pausas oficiais de 10 min a cada 90 min.", tipo: "Organização do trabalho" },
       { texto: "Ouvir os trabalhadores do setor (roda de conversa registrada) para identificar as fontes concretas da sobrecarga e pactuar medidas com responsáveis e prazos.", tipo: "Proteção coletiva" },
-      { texto: "Acompanhar semanalmente horas extras, faltas e afastamentos até o indicador sair da faixa crítica; registrar no plano de ação do PGR.", tipo: "Acompanhamento" },
+      { texto: "Acompanhar semanalmente horas extras, faltas e afastamentos até o indicador sair da faixa crítica; registrar no plano de ação da empresa.", tipo: "Acompanhamento" },
     ],
   },
   "Autonomia": {
@@ -180,7 +180,7 @@ export const BIBLIOTECA: Record<string, Record<number, AcaoSugerida[]>> = {
     ],
     5: [
       { texto: "Ação imediata contra assédio e desrespeito: código de conduta, canal sigiloso ativo, apuração dos relatos e proteção contra retaliação.", tipo: "Eliminar o fator de risco" },
-      { texto: "Reorganizar papéis, responsabilidades e comunicação de mudanças com participação dos trabalhadores; registrar no inventário e no plano de ação do PGR.", tipo: "Organização do trabalho" },
+      { texto: "Reorganizar papéis, responsabilidades e comunicação de mudanças com participação dos trabalhadores; registrar no inventário de riscos e no plano de ação da empresa.", tipo: "Organização do trabalho" },
       { texto: "Formação de lideranças e de toda a equipe sobre respeito, assédio e como relatar; acompanhamento mensal dos relatos e do clima.", tipo: "Proteção coletiva" },
     ],
   },

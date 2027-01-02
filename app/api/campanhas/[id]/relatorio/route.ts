@@ -7,6 +7,7 @@ import { escoreSaude, desfavoravel, classificar, media } from "@/lib/scoring";
 import { criteriosDaVersao } from "@/lib/criterios";
 import { gerarIntervencoes, intervencaoParaTexto } from "@/lib/intervencoes";
 import { gerarDocx, type BlocoDocumento } from "@/lib/docx";
+import { nota, dataEmissao, periodoCampanha, rotuloCriterios } from "@/lib/formatacao";
 
 export const dynamic = "force-dynamic";
 
@@ -91,8 +92,6 @@ export async function GET(
       .map((p) => ({ texto: p.texto, pctDesfavoravel: p.total ? (p.desfavoraveis / p.total) * 100 : 0 })),
   })));
 
-  const fmtData = (d: unknown) =>
-    d ? new Date(d as string).toLocaleDateString("pt-BR") : "não definido";
   const blocos: BlocoDocumento[] = [
     { tipo: "titulo", texto: "Avaliação de Riscos Psicossociais — Relatório de resultados" },
     { tipo: "paragrafo", texto: campanha.titulo },
@@ -100,10 +99,10 @@ export async function GET(
       tipo: "tabela",
       linhas: [
         ["Empresa", campanha.empresa],
-        ["Período da campanha", `${fmtData(campanha.inicio)} a ${fmtData(campanha.fim)}`],
-        ["Data de emissão", new Date().toLocaleDateString("pt-BR")],
+        ["Período da campanha", periodoCampanha(campanha.inicio, campanha.fim)],
+        ["Data de emissão", dataEmissao()],
         ["Respostas", `${total}${meta > 0 ? ` de ${meta} esperadas (adesão de ${Math.min(100, Math.round((total / meta) * 100))}%)` : ""}`],
-        ["Versão dos critérios", criterios.versao],
+        ["Critérios de cálculo", rotuloCriterios(criterios.versao)],
       ],
     },
   ];
@@ -116,23 +115,23 @@ export async function GET(
       tipo: "tabela",
       linhas: [
         ["Tópico", "Nota (0–10)", "Classificação"],
-        ...topicos.map((t) => [t.nome, t.escore.toFixed(1), `${t.nivel}/5 — ${t.rotulo}`]),
+        ...topicos.map((t) => [t.nome, nota(t.escore), `${t.nivel}/5 — ${t.rotulo}`]),
       ],
     });
 
     blocos.push({ tipo: "subtitulo", texto: "Propostas de intervenção" });
     blocos.push({
       tipo: "paragrafo",
-      texto: "Sugestões geradas a partir da classificação de cada tópico, sujeitas à validação do responsável técnico antes da inclusão no plano de ação do PGR (NR-1/GRO e NR-17).",
+      texto: "Propostas geradas a partir da classificação de cada tópico. Devem ser validadas pelo responsável técnico antes de entrar no plano de ação da empresa.",
     });
     for (const i of intervencoes) {
       blocos.push({
         tipo: "paragrafo",
-        texto: `${i.topico} — nota ${i.escore.toFixed(1)} (${i.nivel}/5 — ${i.rotulo}) · Prioridade: ${i.prioridade}`,
+        texto: `${i.topico} — nota ${nota(i.escore)} (${i.nivel}/5 — ${i.rotulo}) · Prioridade: ${i.prioridade}`,
       });
       blocos.push({
         tipo: "paragrafo",
-        texto: `Fatores relacionados (Guia MTE, 2025): ${i.fatoresOficiais.join("; ")}.`,
+        texto: `Fatores relacionados segundo o guia do Ministério do Trabalho e Emprego (2025): ${i.fatoresOficiais.join("; ")}.`,
       });
       const texto = textoEditado.get(i.topico) ?? intervencaoParaTexto(i);
       for (const linha of texto.split("\n").filter(Boolean)) {
@@ -177,7 +176,7 @@ export async function GET(
             String(s.respondentes.size),
             ...topicos.map((t) => {
               const m = media(s.porTopico.get(t.nome) || []);
-              return m === null ? "—" : m.toFixed(1);
+              return nota(m);
             }),
           ]),
         ],
@@ -200,10 +199,13 @@ export async function GET(
       `(${criterios.escala.map((e) => `${e.rotulo} = ${e.valor}`).join(", ")}). ` +
       `A nota de cada tópico é a média dos escores de saúde dos itens (itens negativos invertidos), ` +
       `de 0 (pior situação) a 10 (melhor situação), classificada em faixas de 1/5 (muito favorável) ` +
-      `a 5/5 (crítica), conforme a versão de critérios ${criterios.versao}. Cortes por setor são ` +
+      `a 5/5 (crítica), conforme a ${rotuloCriterios(criterios.versao).charAt(0).toLowerCase() + rotuloCriterios(criterios.versao).slice(1)}. Cortes por setor são ` +
       `exibidos apenas com ${criterios.minimoSetor} ou mais respondentes, para preservar o anonimato. ` +
       `As propostas de intervenção são sugestões parametrizadas, sujeitas à validação do responsável ` +
-      `técnico e à inclusão no plano de ação do PGR (NR-1/GRO e NR-17).`,
+      `técnico antes de entrar no plano de ação da empresa, no âmbito da Norma ` +
+      `Regulamentadora nº 1 (NR-1), capítulo 1.5 — Gerenciamento de Riscos ` +
+      `Ocupacionais, e da Norma Regulamentadora nº 17 (NR-17) — Ergonomia. ` +
+      `Este relatório não atesta, por si só, conformidade com essas normas.`,
   });
   blocos.push({ tipo: "paragrafo", texto: "Responsável técnico (nome e registro): ________________________________" });
   blocos.push({ tipo: "paragrafo", texto: "Assinatura e data: ________________________________" });

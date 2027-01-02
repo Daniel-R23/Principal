@@ -4,6 +4,7 @@ import { garantirBanco, sql } from "@/lib/db";
 import { usuarioDaSessao, encerrarSessao, hashSenha, verificarSenha } from "@/lib/auth";
 import { PLANOS, planoValido, perfilAoCriarEmpresa } from "@/lib/permissoes";
 import { registrarEvento } from "@/lib/auditoria";
+import { plural } from "@/lib/formatacao";
 
 export const dynamic = "force-dynamic";
 
@@ -90,7 +91,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                   Plano: {planoValido(e.plano) ? PLANOS[e.plano as keyof typeof PLANOS].nome : e.plano}
                 </p>
                 <p className="metricas">
-                  {e.setores} setor(es) · {e.campanhas} campanha(s) · <strong>{e.respostas}</strong> resposta(s) recebida(s)
+                  {plural(e.setores, "setor", "setores")} · {plural(e.campanhas, "campanha", "campanhas")} · <strong>{e.respostas}</strong> {e.respostas === 1 ? "resposta recebida" : "respostas recebidas"}
                 </p>
                 <p className="abrir">Abrir empresa</p>
               </Link>

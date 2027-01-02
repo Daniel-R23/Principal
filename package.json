@@ -17,7 +17,7 @@
         "build": "next build",
         "dev": "next dev",
         "start": "next start",
-        "test": "node --test tests/scoring.test.mjs tests/intervencoes.test.mjs tests/permissoes.test.mjs tests/criterios.test.mjs tests/docx.test.mjs"
+        "test": "node --test tests/scoring.test.mjs tests/intervencoes.test.mjs tests/permissoes.test.mjs tests/criterios.test.mjs tests/docx.test.mjs tests/formatacao.test.mjs tests/sintese.test.mjs"
     },
     "version": "0.1.0"
 }

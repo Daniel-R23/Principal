@@ -120,11 +120,17 @@ async function semearDemonstracao(q: ReturnType<typeof sql>): Promise<void> {
   // Padrão determinístico: Produção com carga alta, Administração favorável,
   // Logística intermediária. Valores sempre na escala 0/2/5/8/10.
   const saudePorSetor = [2, 8, 5];
+  // Sugestões fictícias variadas, uma por setor, rotuladas como demonstração.
+  const sugestoesDemonstracao = [
+    "Revisar as metas nos dias de maior movimento para não acumular tarefas no fim do turno. (sugestão fictícia de demonstração)",
+    "Manter a reunião semanal de alinhamento, que tem ajudado a distribuir as demandas. (sugestão fictícia de demonstração)",
+    "Criar um canal claro para pedir apoio quando as entregas atrasam. (sugestão fictícia de demonstração)",
+  ];
   for (let s = 0; s < setores.length; s++) {
     for (let r = 0; r < 8; r++) {
       const [resposta] = await q`insert into respostas (campanha_id, setor_id, sugestao)
         values (${campanha.id}, ${setores[s]},
-                ${r === 0 ? "Sugestão fictícia de demonstração." : null})
+                ${r === 0 ? sugestoesDemonstracao[s] : null})
         returning id`;
       for (let i = 0; i < perguntas.length; i++) {
         const p = perguntas[i];

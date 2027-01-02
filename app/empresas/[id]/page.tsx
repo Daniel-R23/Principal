@@ -9,6 +9,7 @@ import { PLANOS, planoValido, podeVerAuditoria } from "@/lib/permissoes";
 import { CRITERIOS_VERSAO_ATUAL } from "@/lib/criterios";
 import { registrarEvento } from "@/lib/auditoria";
 import CopiarLink from "@/app/components/copiar";
+import { plural, periodoCampanha } from "@/lib/formatacao";
 
 export const dynamic = "force-dynamic";
 
@@ -120,8 +121,8 @@ export default async function Empresa({ params }: { params: Promise<{ id: string
                 <div key={c.id} className="campanha-item">
                   <h3>{c.titulo}{c.ativa ? "" : " (encerrada)"}</h3>
                   <p className="suave" style={{ margin: "4px 0 10px" }}>
-                    <strong>{c.respostas}</strong> resposta(s){c.meta_respondentes > 0 ? ` de ${c.meta_respondentes} esperadas (adesão de ${pct}%)` : ""}
-                    {" · "}Período: {c.inicio ? new Date(c.inicio).toLocaleDateString("pt-BR") : "sem início definido"} a {c.fim ? new Date(c.fim).toLocaleDateString("pt-BR") : "sem término definido"}
+                    <strong>{c.respostas}</strong> {c.respostas === 1 ? "resposta" : "respostas"}{c.meta_respondentes > 0 ? ` de ${c.meta_respondentes} esperadas (adesão de ${pct}%)` : ""}
+                    {" · "}{periodoCampanha(c.inicio, c.fim) === "Período não informado" ? "Período não informado" : `Período: ${periodoCampanha(c.inicio, c.fim)}`}
                     {" · "}Critérios: {c.criterios_versao}
                   </p>
                   {pct !== null && (
@@ -150,7 +151,7 @@ export default async function Empresa({ params }: { params: Promise<{ id: string
             : (
               <div className="chips">
                 {setores.map((s: any) => (
-                  <span key={s.id} className="chip">{s.nome} · {s.respostas} resposta(s)</span>
+                  <span key={s.id} className="chip">{s.nome} · {plural(s.respostas, "resposta", "respostas")}</span>
                 ))}
               </div>
             )}
